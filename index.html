@@ -577,7 +577,7 @@ world.add(mesh)}
 }
 
 function tank(){return selected===bike?'motor':'mobil'}
-function persist(){if(menuLock)return;s.pos=[x,z];s.third=third;s.delivery=order;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function persist(){if(menuLock)return;s.pos=[x,z];s.third=third;s.delivery=order;try{localStorage.setItem(key,JSON.stringify(s));return true}catch{return false}}
 onpagehide=persist
 function driveCamera(now,dt,travel){
 let vehicle=ride&&selected===car
@@ -768,14 +768,14 @@ $('main').innerHTML=atlas(false)+'<div class="places">'+targets().map(([name,a,b
 if(!dlg.open)dlg.showModal()
 }
 
-function phone(app=''){if(app==='Ojol'){jobBoard();return}if(app==='Pesan'){journal();return}if(app==='Peta'){openMap();return}
+function phone(app=''){if(app==='Save'){saveScreen();return}if(app==='Ojol'){jobBoard();return}if(app==='Pesan'){journal();return}if(app==='Peta'){openMap();return}
 dlg.className='phone'
 $('#goal').hidden=app!=='Dompet'
 $('h2').innerHTML='<small>'+String(s.h).padStart(2,0)+'.'+String(s.min||0).padStart(2,0)+'　　●●●  5G　▰</small>'+(app||'Rantau OS')
 $('#info').innerHTML=app?'<button onclick="phone()">‹ Beranda</button>':'Hari '+s.day+'　•　'+rp(s.m)
 let apps=['Ojol','Belanja','Kontak','Usaha','Bensin','Peta','Dompet','Tas','Garasi']
 let icons=['🛵','🛒','💌','🍜','⛽','🗺️','💳','🎒','🚘']
-{apps.unshift("Pesan");icons.unshift("💬")}
+{apps.unshift("Save","Pesan");icons.unshift("💾","💬")}
 let grid='<div class=apps>'+apps.map((v,i)=>'<button data-app="'+v+'" onclick="phone(this.dataset.app)"><span>'+icons[i]+'</span>'+v+'</button>').join('')+'</div>'
 let data={
 
@@ -841,6 +841,7 @@ if(k==="Space"&&dlg.open&&dlg.className==="chapter fishing"){e.preventDefault();
 if(prologueAt!==null&&k!=='Escape'){return}
 if(menuLock){if(k==='Escape')e.preventDefault();return}
 
+if(k==='F2'&&!e.repeat){e.preventDefault();saveScreen();return}
 if(k==='KeyG'&&!e.repeat){if(dlg.open&&dlg.className==='chapter roster')closeMenu();else listResidents();return}
 if(k==='KeyJ'&&!e.repeat){if(dlg.open&&dlg.className==='phone log')closeMenu();else journal();return}
 if(k==='KeyM'){e.preventDefault();if(!e.repeat)dlg.open&&dlg.className==='atlas'?closeMenu():openMap();return}
@@ -1868,6 +1869,57 @@ function followCitizen(i){
 trackName=townsfolk[i].name
 pinMap(targets().findIndex(p=>p[3]===25))}
 setupRoutines()
+
+let pendingSave=null
+function saveLabel(v){return 'Hari '+v.day+' · '+clockText(v.h*60+(v.min||0))+' · '+rp(v.m)+' · '+goals[v.valley.stage][0]}
+function saveScreen(){
+pendingSave=null
+let saved=persist()
+showPanel('Save permainan','<p>'+saveLabel(s)+'</p><small>'+(saved?'Tersimpan otomatis di browser ini.':'Browser tidak bisa menyimpan. Unduh cadangan sekarang.')+' Untuk pindah alamat atau perangkat, unduh file lalu impor di game tujuan.</small>',
+btn('Unduh save','Simpan salinan JSON di perangkat','downloadSave()')+
+'<label style="display:block;background:#286456;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer">Impor save dari file<input id="loadFile" type="file" accept=".json,application/json" style="display:block;margin-top:8px;max-width:100%" onchange="readBackup(this)"></label><div id="saveNote"></div>'+
+(loadSlot(key+'-previous')?btn('Pulihkan sebelum impor','Tinjau salinan sebelumnya','reviewSave(loadSlot(key+\' -previous\'.trim()))'):''))
+}
+function saveData(){return JSON.stringify({game:'desa-sukasari',version:1,state:s})}
+function downloadSave(){
+persist()
+let blob=new Blob([saveData()],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a')
+link.href=url;link.download='Sukasari-Hari-'+s.day+'-'+Date.now()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+$('#saveNote').textContent='Cek folder unduhan untuk file Sukasari.'}
+function verifyState(v){
+let check=(b)=>{if(!b)throw Error('Invalid save')},num=(n,a=0,b=1e9)=>Number.isInteger(n)&&n>=a&&n<=b
+function scan(o,path=''){
+if(typeof o==='number')check(Number.isFinite(o)&&Math.abs(o)<1e12)
+if(typeof o==='string')check(o.length<=2048&&(path==='.n'||path==='.cabin.name'||path.startsWith('.valley.letters.'))&&!/[<>]/.test(path==='.cabin.name'||path==='.n'?'':o))
+if(o&&typeof o==='object')for(let [k,value] of Object.entries(o)){check(!/[<>&"']/.test(k)&&!['__proto__','prototype','constructor'].includes(k));scan(value,path+'.'+k)}}
+scan(v)
+check(num(v.day,1)&&num(v.h,7,23)&&num(v.min,0,59)&&num(v.m,-1e9)&&num(v.k)&&num(v.f,0,100)&&num(v.e,0,100)&&num(v.love||0,0,3))
+check(Array.isArray(v.pos)&&v.pos.length===2&&v.pos.every(Number.isFinite))
+let a=v.valley
+check(num(a.stage,0,8)&&Array.isArray(a.letters)&&a.letters.length>0&&a.letters.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(t=>typeof t==='string')))
+check(a.friends&&a.visits&&a.mined&&Object.values(a.friends).every(n=>num(n,0,5)))
+check(v.cabin&&typeof v.cabin.name==='string'&&num(v.cabin.theme,0,3)&&v.farm&&Number.isFinite(v.farm.time)&&v.ranch&&num(v.ranch.day)&&num(v.ranch.dirt,0,3))
+check(Array.isArray(v.farm.land)&&v.farm.land.length===3&&v.farm.land.every(t=>t===null||num(t.id,0,2)))
+for(let t of [v.farm.stock,v.cabin.box,v.ranch.ready,v.ranch.goods,v.ranch.owned,v.ranch.fed])check(Array.isArray(t)&&t.length===4&&t.every(n=>typeof n==='boolean'||num(n)))
+check(!v.race||num(v.race.idx,0,course.length-1))
+check(v.delivery==null||num(v.delivery,0,6)&&v.run&&num(v.run.type,0,2))
+return v}
+async function readBackup(input){
+let f=input.files[0];if(!f)return
+try{if(f.size>250000)throw Error();let b=JSON.parse(await f.text())
+if(b.game!=='desa-sukasari'||b.version!==1)throw Error()
+reviewSave(b.state)}catch{if($('#saveNote'))$('#saveNote').textContent='File tidak valid. Progres saat ini tetap aman.'}}
+function reviewSave(v){
+pendingSave=verifyState(v)
+showPanel('Lanjut dari save ini?','<small>Progres sekarang</small><p>'+saveLabel(s)+'</p><small>Progres yang akan dimuat</small><p>'+saveLabel(v)+'</p>',btn('Impor dan lanjutkan','Salinan progres sebelumnya disimpan di browser ini.','applyBackup()')+btn('Batal','Kembali ke pengaturan save','saveScreen()'))}
+function applyBackup(){
+if(!pendingSave)return
+let before=JSON.stringify(s)
+try{
+localStorage.setItem(key+'-previous',before);localStorage.setItem(key,JSON.stringify(pendingSave))
+ride=false;selected=bike;bike.visible=car.visible=true;destination=null;routeKey='';motionX=motionZ=height=vy=0
+villageStart();pendingSave=null;closeMenu();alertCity('Save berhasil dimuat.')
+}catch{try{localStorage.setItem(key,before);villageStart()}catch{}showPanel('Impor gagal','Periksa penyimpanan browser.','')}}
 
 let last=performance.now()
 function loop(now){
