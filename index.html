@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Desa Sukasari</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Desa Cisalak</title>
 <style>
 body{margin:0;background:#182237;color:white;font:16px system-ui;overflow:hidden}canvas{display:block}aside,footer,dialog,#tip{position:fixed;background:#101c32ed;border-radius:16px;padding:15px 20px;box-shadow:0 5px 18px #14203533}aside{top:18px;left:18px}b,h2{color:#ffcf65}#time{display:inline;margin-left:18px}#stats{display:flex;gap:18px;margin-top:10px}small{display:block;color:#c3d7ed}progress{width:100px;display:block;accent-color:#54e1bc}footer,#tip{bottom:16px;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:90vw}#tip{bottom:18px;background:#ffcf65;color:#142035;font-weight:bold}#tip:empty{display:none}dialog{max-height:82vh;overflow:auto;color:white;border:1px solid #53627b;width:min(390px,85vw)}dialog::backdrop{background:#10213a55}button{cursor:pointer;color:white;background:#344766;border:0;padding:12px;border-radius:9px;font:inherit;text-align:left;margin:4px 0;width:100%}button:hover{background:#476187}button:last-child{background:#ffcf65;color:#142035;text-align:center;font-weight:bold}#msg{color:#7ff1cd;margin-bottom:5px}i{position:fixed;top:50%;left:50%;background:white;border:1px solid #333;width:5px;height:5px;border-radius:50%}#save{display:none}
 
@@ -45,7 +45,7 @@ select{padding:9px;border-radius:8px}button:disabled{opacity:.35}
 #river{height:34px;background:#287992;position:relative;border-radius:8px;overflow:hidden;margin:18px 0}#river div{position:absolute;width:20%;height:100%;background:#68cd6c}#float{position:absolute;width:7px;background:white;height:100%}.mode{background:linear-gradient(145deg,#244d3d,#142d29)}.mode h2{color:#ffdb87;font-family:Georgia,serif;font-size:36px}.mode::backdrop{background:#0c2b2152}.atlas svg{max-height:48vh}aside,footer,#mini{background:#173b30ed}
 .roster{width:min(540px,84vw)}.citizens{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:12px}.citizens button{margin:0}.slot{margin:5px 0;padding:9px 12px;border-radius:9px;background:#1a3044}.slot strong{color:#ffcc74;font-size:14px;margin-right:8px}.slot.now{background:#176251}.roster main button:last-child{background:#28445a;color:white}
 </style>
-<div id=mini onclick="openMap()"></div><aside><b>DESA SUKASARI</b><span id=time></span><div id=stats></div><small id=weather></small><div id=quest onclick="journal()"></div><div id=rush></div></aside><div id=flash></div><i></i><div id=gauge hidden></div><div id=tip></div><span id=msg hidden></span>
+<div id=mini onclick="openMap()"></div><aside><b>DESA CISALAK</b><span id=time></span><div id=stats></div><small id=weather></small><div id=quest onclick="journal()"></div><div id=rush></div></aside><div id=flash></div><i></i><div id=gauge hidden></div><div id=tip></div><span id=msg hidden></span>
 <dialog><h2></h2><div id=goal></div><div id=info></div><main></main><button onclick="closeMenu()">Kembali</button></dialog><span id=save></span>
 <script>/*The MIT License
 
@@ -223,12 +223,12 @@ const goals=[
 ['Air mengalir','Pasang roda air di dermaga · E',22],
 ['Undangan panen','Ajak tiga warga berbeda · T',null],
 ['Malam seribu cahaya','Temui Nara di rumah setelah jam 17 · T',20],
-['Mata Air Sukasari','Festival selesai · bebas jelajah',null]]
+['Mata Air Cisalak','Festival selesai · bebas jelajah',null]]
 function storyGPS(){let code=goals[s.valley?.stage||0][2];return code===null?-1:targets().findIndex(p=>p[3]===code)}
 function journalHUD(){
 let v=s.valley;if(!v)return
 let [title,hint]=goals[v.stage]
-$('#quest').innerHTML='<small>MATA AIR SUKASARI　·　'+Math.min(8,v.stage+1)+'/8</small><b>'+title+'</b><small>'+hint+(v.stage===6?' ('+Object.keys(v.invites||{}).length+'/3)':'')+'</small>'}
+$('#quest').innerHTML='<small>MATA AIR CISALAK　·　'+Math.min(8,v.stage+1)+'/8</small><b>'+title+'</b><small>'+hint+(v.stage===6?' ('+Object.keys(v.invites||{}).length+'/3)':'')+'</small>'}
 function advanceValley(who,line){
 let v=s.valley
 if(v.stage>=8)return
@@ -239,14 +239,14 @@ s.n=who+' · '+line
 render();persist();journalHUD();alertCity(goals[v.stage][1],6)}
 function journal(){
 let v=s.valley,g=goals[v.stage]
-showPanel('Mata Air Sukasari','<small>Hari '+s.day+' · '+g[0]+'</small><p>'+g[1]+'</p><p>Kristal '+v.rock+'　·　Ikan danau '+v.catch+'　·　Kenalan '+Object.keys(v.friends).length+'</p>',
+showPanel('Mata Air Cisalak','<small>Hari '+s.day+' · '+g[0]+'</small><p>'+g[1]+'</p><p>Kristal '+v.rock+'　·　Ikan danau '+v.catch+'　·　Kenalan '+Object.keys(v.friends).length+'</p>',
 btn('Jadwal warga','G · Jam kedatangan, tujuan, dan GPS','listResidents()')+(storyGPS()>=0?btn('Tandai di peta','Ikuti rute kuning','pinMap(storyGPS())'):'')+
 v.letters.slice().reverse().map(([who,line])=>'<div class=bubble><small>'+who+'</small>'+line+'</div>').join('')+
 '<p>Warga yang lu kenal</p>'+Object.entries(v.friends).map(([name,value])=>'<small>'+name+'　'+'♥'.repeat(value)+'</small>').join(''),'phone log')}
 function greet(n){
 if(!n)return
 let v=s.valley,w=n.name,line=n.line||'Kalau mau lihat matahari terbenam, coba ke dermaga danau.'
-if(v.visits[w]!==s.day){v.visits[w]=s.day;v.friends[w]=Math.min(5,(v.friends[w]||0)+1)}
+let old=v.visits[w];if(v.visits[w]!==s.day){v.visits[w]=s.day;v.friends[w]=Math.min(5,(v.friends[w]||0)+1)}
 if(w==='Nara'&&v.stage===0){
 line='Kincir di hulu berhenti. Air di bak masih cukup buat satu panen. Coba tanam sesuatu dulu. Aku mau cari buku catatan Kakek.'
 advanceValley(w,line)}
@@ -264,6 +264,7 @@ if(s.h>=17){line='Dengar? Suara air di sela padi. Dulu Kakek bilang, desa baru t
 else line='Aku masih nyiapin lampion. Balik lagi jam 17.00 nanti, ya.'}
 else if(w==='Nara'&&v.stage===8)line='Sekarang tiap senja kita bisa lihat lampion dari teras. Jangan lupa mampir ke danau!'
 else if(v.stage===8&&v.invites?.[w]&&v.festival===s.day&&s.h>=17)line='Makasih udah ngajak aku! Lihat lampionnya, kelihatan sampai seberang sawah.'
+else if(biodata.has(w)){persist();return ngobrol(n,old)}
 else if(v.friends[w]>=3)line+=' Senang banget kamu sering mampir.'
 persist()
 showPanel(w,'<small>'+n.at.label+' · '+'♥'.repeat(v.friends[w])+'　·　Hari '+s.day+'</small><p class=quote>“'+line+'”</p>','<small>'+goals[v.stage][1]+'</small>')}
@@ -947,8 +948,8 @@ southSign(12,2.42,57.35,'PONDOK',3.7)
 for(let X of [10.3,13.7])box(X,1.31,57.46,.14,2.58,.15,oak)
 for(let a of [-1,1])box(a*3.5,2.5,22,.43,5,.46,oak,true)
 box(0,4.67,22,8.9,1.46,.35,teal)
-sign(0,4.67,22.2,'DESA SUKASARI',7.36)
-southSign(0,4.67,21.8,'DESA SUKASARI',7.36)
+sign(0,4.67,22.2,'DESA CISALAK',7.36)
+southSign(0,4.67,21.8,'DESA CISALAK',7.36)
 function inCabin(a,b){return Math.abs(a+14)<3.7&&b>21.48&&b<28.87}
 function homeGPS(){destination=targets().findIndex(p=>p[3]===18);mapTick=-200;routeKey='';alertCity('Ikuti garis kuning menuju Rumahku di tepi sawah.')}
 function homeName(){
@@ -1022,7 +1023,7 @@ seat(X+2.38,25.45,teal)
 round(X+2.47,1.1,26.52,.24,.3,white)
 pot(X-2.84,27.74,.12)
 pendant(X,25.6,3.57,.71,straw)
-sign(X,2.24,21.73,'SUKASARI',2.53)
+sign(X,2.24,21.73,'CISALAK',2.53)
 }
 
 let crops=[['Padi',8,32,52,0xe7be39],['Cabai',14,47,85,0xe74727],['Jagung',10,39,68,0xf2cd45]]
@@ -1085,7 +1086,7 @@ showPanel('Pasar Pagi','<p>'+stockText()+'</p><p>'+dairyText()+'</p>',btn('Jual 
 function stockText(){return s.farm.stock.map((n,i)=>(crops[i]?.[0]||'Ikan')+' × '+n).join('　')}
 function sellStock(){
 let cash=dairyPrice()+s.farm.stock.reduce((sum,n,i)=>sum+n*(crops[i]?.[3]||32),0)
-s.m+=cash;s.ranch.goods.fill(0);s.farm.stock.fill(0);if(s.m>=3000)s.win=true;closeMenu();farmSave('Bu Yati bayar '+rp(cash)+'.')}
+if(s.cabin.bench&&cash)cash+=5;s.m+=cash;s.ranch.goods.fill(0);s.farm.stock.fill(0);if(s.m>=3000)s.win=true;closeMenu();farmSave('Bu Yati bayar '+rp(cash)+'.')}
 let fishing=null
 function castLine(lakeTrip=false){
 fishing={lakeTrip,start:performance.now(),zone:28+Math.random()*43}
@@ -1356,7 +1357,7 @@ if(!r.owned[i])return btn('Beli '+name.toLowerCase()+' · '+rp(price),food+' por
 return btn(name+' · '+(r.fed[i]?'Sudah makan':'Beri makan & minum'),r.fed[i]?'Cek hasil besok pagi':r.dirt>=3?'Bersihkan kandang dulu':food+' porsi · '+yieldN+' '+product.toLowerCase()+' besok','care(1,'+i+')',r.fed[i]||r.dirt>=3||r.food<food)
 }).join('')
 let total=r.ready.reduce((a,b)=>a+b,0)
-showPanel('Kandang Sukasari','<small>Hari '+s.day+' · '+rp(s.m)+' · Energi '+s.e+'</small><p>Pakan '+r.food+' porsi　·　'+['Kandang bersih','Sedikit kotor','Mulai kotor','Wajib dibersihkan'][r.dirt]+'</p>',(total?btn('Ambil telur & perah susu',r.ready.map((v,i)=>v?v+' '+herdTypes[i][4]:'').filter(Boolean).join(' · '),'care(2)'):'')+lines+btn('Tambah 20 porsi · Rp12.000','Pakan dari koperasi','care(3)',s.m<12)+btn('Bersihkan kandang','−5 energi · setiap tiga hari produksi','care(4)',r.dirt===0||s.e<5)+btn('Giling 1 jagung','Tambah 12 porsi · jagung di tas '+s.farm.stock[2],'care(5)',!s.farm.stock[2]))}
+showPanel('Kandang Cisalak','<small>Hari '+s.day+' · '+rp(s.m)+' · Energi '+s.e+'</small><p>Pakan '+r.food+' porsi　·　'+['Kandang bersih','Sedikit kotor','Mulai kotor','Wajib dibersihkan'][r.dirt]+'</p>',(total?btn('Ambil telur & perah susu',r.ready.map((v,i)=>v?v+' '+herdTypes[i][4]:'').filter(Boolean).join(' · '),'care(2)'):'')+lines+btn('Tambah 20 porsi · Rp12.000','Pakan dari koperasi','care(3)',s.m<12)+btn('Bersihkan kandang','−5 energi · setiap tiga hari produksi','care(4)',r.dirt===0||s.e<5)+btn('Giling 1 jagung','Tambah 12 porsi · jagung di tas '+s.farm.stock[2],'care(5)',!s.farm.stock[2]))}
 function care(op,i){
 let r=s.ranch,t=herdTypes[i]
 if(op===0&&!r.owned[i]&&s.m>=t[1]){r.owned[i]=true;s.m-=t[1]}
@@ -1755,6 +1756,88 @@ const dayPlans={
 'Mas Bayu':'7 pom 11 bus 12 pom 16 parkir 18 bensin 20 lapak 22 pom',
 'Rio':'7 rumah 9 bunga 12 rumah2 14 gapura 16 sungai 18 rumah'
 }
+const warga=[
+['Pak Hendra',52,'Kepala desa','7 desa 9 ronda 12 teh 14 balai 18 gapura 21 rumah2',0,'Selamat pagi. Mari kita lihat saluran air.|Silakan berteduh di balai.|Sore ini saya meninjau sawah.|Besok saja kita lanjutkan rapatnya.','Mohon hati-hati di pematang.','Saya ingin anak saya kelak betah di sini.','Boleh saya titip urusan konsumsi rapat?','Terima kasih. Semuanya kebagian.'],
+['Pak Darman',48,'Petani padi','7 padi 11 bambu 12 makan 14 padi 18 rumah2',1,'Embunnya masih tebal, Nak.|Ayo makan di bawah pohon.|Lihat, bulirnya mulai menunduk.|Katak sudah ramai di sawah.','Airnya cukup untuk dua petak lagi.','Ayu itu anak Bapak. Dulu pot bunganya dari kaleng susu.','Bapak butuh sambal buat bekal besok.','Nah, bekal Bapak lengkap!'],
+['Kang Asep',29,'Petani sayuran','7 kebun 10 panen 12 jajan 14 kebun 17 teh 20 kos',2,'Punten, lewat dulu sama keranjang, nya.|Panas euy, cabé mah betah.|Hayu, lihat bedengan baru!|Aduh, pegal pisan ieu kaki.','Hujan kieu mah enak makan bala-bala.','Abdi pengin punya kios di Arunika. Takut sepinya, euy.','Bisa cariin jagung buat bala-bala?','Hatur nuhun, besok cobain gorengan abdi!'],
+['Bang Jali',38,'Peternak','7 kandang 10 kandang2 12 lapak 14 barat 18 bus 21 kos2',2,'Ayam gue bangun duluan lagi.|Udah makan? Sapi gue udah dua kali.|Gue lagi ngitung bebek. Kok ganjil?|Denger dengkuran dari kandang, nggak?','Bebek gue paling demen begini.','Mpok Ningsih suka ngomel, tapi dia yang nyelametin anak bebek gue.','Bantu isi gudang pakan, dong.','Nah, bebek gue aman!'],
+['Mpok Ningsih',45,'Pemilik warung makan','7 lapak 10 jajan 12 makan 15 lapak 19 jajan 22 kos',3,'Udah sarapan belom, Tong?|Nasi masih ngebul, sini deh!|Gorengan baru mateng, awas panas!|Lah, lu belom pulang juga?','Neduh dulu, ntar masuk angin lu!','Si Jali ngutang mulu. Tapi tiap genteng bocor dia duluan yang naik.','Mpok mau bikin pepes. Bawain ikan, ye.','Nah, ini baru seger!'],
+['Bu Ratna',41,'Penjual bibit dan pupuk','7 kos2 9 pasar 12 kios2 15 kebun 18 kos2 20 kos',0,'Bawa wadah benih, ya.|Bibit kecil jangan dijemur dulu.|Saatnya pindah tanam.|Ibu lagi memilah benih besok.','Pupuknya simpan di tempat kering.','Benih pertama Ibu dari Mbah Sastro. Masih Ibu simpan.','Ada padi untuk contoh di kios?','Ibu pilih bulir terbaiknya, ya.'],
+['Bang Ucup',34,'Tukang kayu','7 bengkel 10 bambu 12 teh 14 bengkel 18 parkir 21 kos',3,'Serut kayu dulu, yuk.|Ukur dua kali, potong sekali.|Nih, coba raba. Halus, kan?|Palu udah gue simpen.','Kayu basah suka melengkung.','Gue bikin kursi kecil buat Rio sebelum dia bisa jalan.','Mau tuker ikan sama upah bikin bangku?','Sip, malam ini gue bakar ikan.'],
+['Kang Dedi',32,'Nelayan air tawar','7 ikan 10 pantai 12 pasar 15 kail 18 jembatan 21 rumah2',2,'Pelan, ikannya baru muncul.|Jala dijemur dulu.|Coba lempar kail dekat bayangan.|Lampu perahu mirip kunang-kunang, ya?','Air keruh, geser ke tepi saja.','Bapak dulu ngajarin saya berenang di sini.','Boleh minta jagung buat umpan?','Pas, ikan mas suka ini.'],
+['Mbah Sastro',72,'Pensiunan petani','7 terasKopi 9 padi 12 kopi 15 pondok 18 rumah2',0,'Sini, Le. Hirup bau tanahnya.|Duduk dulu, jangan buru-buru.|Dulu jalan ini masih lumpur.|Mbah mau dengar jangkrik sebentar.','Bau tanah begini bikin Mbah ingat rumah lama.','Dulu ada jalan air dari gua ke sawah. Kakekmu yang menutupnya.','Mbah kangen nasi dari sawah sini.','Wangi sekali. Persis dulu.'],
+['Ayu',23,'Penjual bunga','7 bunga 8 toko 12 makan 14 toko 16 danau 18 rumah2 21 kos2',0,'Kuncupnya baru mekar. Mau lihat?|Aku sisihkan tempat di sampingku.|Cahaya danau bagus buat gambar bunga.|Aku lagi mengeringkan kelopak.','Aku suka bunyi hujan di daun pisang.','Bapak kira aku nggak tahu dia diam-diam nyiram bungaku.','Boleh bantu cari padi buat hiasan buket?','Bagus banget warna emasnya!'],
+['Nabila',22,'Penjual jamu','7 kebun 9 jamu 12 kios 14 jamu 17 bunga 20 halte',1,'Cium jahe ini, segar kan?|Jamu dingin dulu, yuk.|Aku lagi menumbuk kunyit.|Masih ada satu botol buat besok.','Wedang hangat cocok banget hari ini.','Fajar selalu pura-pura batuk tiap mampir. Padahal cuma mau ngobrol.','Aku mau coba racikan pedas. Bisa bantu?','Pas! Cukup seujung saja.'],
+['Fajar',24,'Pemuda desa dan tukang ojek','7 halte 9 gapura 12 jajan 14 kota 17 jamu 19 parkir 22 kos',3,'Gas pagi-pagi, yuk!|Helm gue panas kayak wajan.|Mau nebeng ke kota?|Order terakhir nih, bro.','Jas hujan ada dua, santai.','Gue suka Nabila. Jangan bilang siapa-siapa dulu, ya.','Bisa bawain ikan buat makan bareng di pangkalan?','Mantap, anak pangkalan pasti seneng!']
+]
+const biodata=new Map(warga.map((p,i)=>[p[0],i]))
+warga.forEach(([name,,,plan],i)=>{
+dayPlans[name]=plan
+if(!neighbors.some(n=>n.name===name))local(name,0,22,[0x34495e,0xb87929,0x679746,0x824732,0xc44a52,0,0x426185,0x248896,0x857365,0,0x934478,0xde8a2d][i],'')
+})
+function bio(name){
+let i=biodata.get(name)
+if(i==null)return ''
+let [,age,job]=warga[i]
+return job+' · '+age+' th · Ultah hari '+(2*i+2)+' / 28<br>'
+}
+function ngobrol(n,old,msg=''){
+let w=n.name,i=biodata.get(w),[,age,job,plan,item,lines,rainLine,secret,ask,thanks]=warga[i]
+let v=s.valley,level=v.friends[w],d=s.day,day=(d-1)%28+1,bday=day===2*i+2
+let m=(v.cisalak??={})[i]??={},stock=s.farm.stock,food=crops[item]?.[0]||'Ikan'
+let time=s.h<11?0:s.h<15?1:s.h<18?2:3
+let text=lines.split('|')[time]
+if((d+s.h)%6<2)text+=' '+rainLine
+if(old&&d-old>=7)text=i===4?'Lah, kemane aje lu? Mpok kira udah pindah ke kota!':'Udah '+(d-old)+' hari kita nggak ketemu! '+text
+if(m.done===d-1)text=thanks+' Makasih buat kemarin!'
+else if(bday)text='Hari ini ulang tahunku! '+text
+else if(i===9&&s.married)text='Sayang, nanti kita makan bareng di rumah, ya? '+text
+else if(level>=3&&(d+i)%2===0)text+=' '+secret
+else text+=' '+dailyLines[i][(d+i)%3]
+let call=(a,b,c,off=false)=>btn(a,b,'wargaAction('+i+','+c+')',off)
+let body=call('Lihat jadwal','Lokasi dan rute jalan',0)
+if(!m.done)body+=m.active?call('Serahkan 1 '+food,'Di keranjang '+stock[item]+' · Upah Rp45.000',2,!stock[item]):call('Terima titipan · '+food,ask,1)
+if(bday&&m.gift!==d)body+=call('Beri hadiah · 1 '+food,'Ulang tahun · +1 hati',3,!stock[item])
+if(i===9&&!s.married)body+=call(['Kenalan','Kencan','Pacaran','Menikah'][s.love||0],s.love===3?'Perlu rumah keluarga':'Sekali sehari · perlu '+((s.love||0)+1)+' hati',4,m.date===d||level<(s.love||0)+1)
+if(i===11)body+=call(x>50?'Ojek ke gapura':'Ojek ke Arunika','Rp10.000 · turun dari kendaraan dulu',5,ride||s.m<10)
+if(i===10||i===4)body+=call(i===10?'Minum jamu':'Nasi rames',i===10?'Rp8.000 · +25 energi':'Rp12.000 · +45 kenyang',6,s.m<(i===10?8:12))
+if(i===7)body+=call('Jual satu ikan','Rp35.000',7,!stock[3])
+if(i===3)body+=call('Beli 3 pakan','Rp10.000',8,s.m<10)
+if(i===5)body+=call('Beli pupuk','Rp10.000 · percepat panen 4 detik',9,s.m<10||!s.farm.land.some(t=>t&&t.ready>s.farm.time))
+if(i===6&&!s.cabin.bench)body+=call('Upgrade peti dagang','Rp50.000 · +Rp5.000 tiap jual panen di pasar',10,s.m<50)
+showPanel(w,'<small>'+bio(w)+n.at.label+' · '+'♥'.repeat(level)+' '+['','Kenal','Teman','Teman dekat','Sahabat','Sahabat karib'][level]+'</small><p class=quote>“'+(msg||text)+'”</p>',body,'chapter roster')
+}
+function wargaAction(i,c){
+let [w,,,,item,,,,,thanks]=warga[i],v=s.valley,m=v.cisalak[i],n=citizenByName.get(w),f=s.farm.stock,msg=''
+if(!c)return dailyCard(townsfolk.indexOf(n))
+if(c===1){m.active=true;msg=warga[i][8]}
+if(c===2&&m.active&&!m.done&&f[item]){f[item]--;s.m+=45;m.done=s.day;msg=thanks}
+if(c===3&&m.gift!==s.day&&f[item]){m.gift=s.day;f[item]--;v.friends[w]=Math.min(5,v.friends[w]+1);msg='Wah, kamu ingat ulang tahunku!'}
+if(c===4){if(s.love===3&&!s.house)msg='Kita siapkan rumah keluarga dulu, ya.'
+else{m.date=s.day;if(s.love===3)s.married=true;else s.love=(s.love||0)+1
+msg=s.married?'Mulai sekarang, kita pulang ke rumah yang sama.':['','Aku Ayu. Besok mampir lagi, ya.','Makasih udah nemenin aku di danau.','Iya, aku juga suka kamu.'][s.love]}}
+if(c===5){s.m-=10;x=x>50?0:70;z=x===0?22:8;destination=null;closeMenu();farmSave('Udah sampai, bro!');return}
+if(c===6){s.m-=i===10?8:12;if(i===10)s.e=Math.min(100,s.e+25);else s.f=Math.min(100,s.f+45);msg=i===10?'Gimana, segar lagi?':'Nambah sambel, Tong?'}
+if(c===7){f[3]--;s.m+=35;msg='Ikannya masih segar!'}
+if(c===8){s.m-=10;s.ranch.food+=3;msg='Tiga porsi. Simpen yang kering, ya.'}
+if(c===9){s.m-=10;for(let t of s.farm.land)if(t)t.ready=Math.max(s.farm.time,t.ready-4);msg='Pupuknya sudah ditebar.'}
+if(c===10){s.m-=50;s.cabin.bench=true;msg='Peti baru siap dipakai di pasar!'}
+render();persist();ngobrol(n,null,msg)
+}
+const dailyLines=[
+['Musyawarah kita di pelataran kota.','Saya baru mendata sawah di hilir.','Terima kasih sudah menjaga desa.'],
+['Coba remas tanahnya, Nak.','Ayu nitip salam.','Ada burung pipit di petak barat.'],
+['Cabé lagi mahal, euy.','Besok abdi mau ke pasar.','Daun jagungnya tinggi pisan!'],
+['Bebek gue ngikutin Mpok lagi.','Gue mau cari rumput dulu.','Ada telur di bawah kursi!'],
+['Jangan ngutang kayak Jali, ye.','Sambel gue bikin melek!','Denger kabar dari kota kagak?'],
+['Cabai butuh sinar matahari.','Ada bibit baru dari kota.','Coba tanam jagung juga.'],
+['Ada pesanan dari balai.','Gue lagi cari bambu lurus.','Gergaji gue dipinjem Jali.'],
+['Pelampung merah itu punya saya.','Umpannya jangan kebanyakan.','Ikan mas suka dekat tiang.'],
+['Lihat gunung itu, Le.','Kakekmu suka duduk di sini.','Pernah ke Gua Embun?'],
+['Aku mencoba warna baru.','Bapak suka bunga putih.','Ada melati di dekat danau.'],
+['Kamu lebih suka asam atau manis?','Aku baru dapat kiriman kencur.','Fajar lewat sini nggak?'],
+['Bensin makin mahal, bro.','Gue mau mampir beli jamu.','Ke kota lewat timur aja.']]
+
 let trackName='Raka'
 const townsfolk=neighbors.filter(n=>n.p.parent!==family||n.name==='Rio')
 const citizenByName=new Map(townsfolk.map(n=>[n.name,n]))
@@ -1800,6 +1883,7 @@ function minsNow(){return s.h*60+(s.min||0)+minuteCarry}
 function clockText(t){return String(Math.floor(t/60)).padStart(2,'0')+'.'+String(Math.floor(t%60)).padStart(2,'0')}
 function agenda(n){
 let stops=n.stops
+if(biodata.has(n.name))stops=stops.map(e=>(s.day+e.arrive/60)%6<2&&['danau','bunga','padi','kebun','pantai','kail','pondok','bambu'].includes(e.key)?{arrive:e.arrive,key:biodata.get(n.name)%2?'terasKopi':'jajan'}:e)
 if(n.name==='Ayu'&&s.married)stops=stops.map(e=>e.arrive>=1200?{...e,key:'rumah'}:e)
 if(s.valley.stage===8&&s.valley.festival===s.day&&n.name!=='Nara'){
 let guest=Object.keys(s.valley.invites||{}).filter(w=>w!=='Nara').indexOf(n.name)
@@ -1858,13 +1942,13 @@ return [name,n.p.position.x,n.p.position.z,id]}
 function listResidents(){
 let roster=townsfolk.filter(n=>n.name!=='Rio'||s.kid).sort((a,b)=>a.name.localeCompare(b.name))
 showPanel('Jadwal warga','<small>'+clockText(minsNow())+' · Pilih warga untuk lihat jam berangkat dan pasang GPS.</small>',
-'<div class="citizens">'+roster.map(n=>btn(n.name,n.at.label,'dailyCard('+townsfolk.indexOf(n)+')')).join('')+'</div>','chapter roster')}
+'<div class="citizens">'+roster.map(n=>btn(n.name,(biodata.has(n.name)?warga[biodata.get(n.name)][2]+' · ':'')+n.at.label,'dailyCard('+townsfolk.indexOf(n)+')')).join('')+'</div>','chapter roster')}
 function dailyCard(i){
 let n=townsfolk[i],stops=agenda(n)
 let rows=stops.map((a,j)=>{
 let b=stops[j+1],until=b?departure(n,a,b):1440
 return '<div class="slot '+(n.at.i===j?'now':'')+'"><strong>'+clockText(a.arrive)+' – '+clockText(until)+'</strong> '+placesOfDay[a.key][0]+(b&&until<b.arrive?'<small>'+clockText(until)+' · Jalan ke '+placesOfDay[b.key][0]+'</small>':'')+'</div>'}).join('')
-showPanel(n.name,'<small>'+clockText(minsNow())+'　·　'+n.at.label+'</small>',btn('Ikuti dengan GPS','Rute berubah saat '+n.name+' pindah tempat','followCitizen('+i+')')+rows+btn('‹ Semua warga','','listResidents()'),'chapter roster')}
+showPanel(n.name,'<small>'+bio(n.name)+clockText(minsNow())+'　·　'+n.at.label+'</small>',btn('Ikuti dengan GPS','Rute berubah saat '+n.name+' pindah tempat','followCitizen('+i+')')+rows+btn('‹ Semua warga','','listResidents()'),'chapter roster')}
 function followCitizen(i){
 trackName=townsfolk[i].name
 pinMap(targets().findIndex(p=>p[3]===25))}
@@ -1884,8 +1968,8 @@ function saveData(){return JSON.stringify({game:'desa-sukasari',version:1,state:
 function downloadSave(){
 persist()
 let blob=new Blob([saveData()],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a')
-link.href=url;link.download='Sukasari-Hari-'+s.day+'-'+Date.now()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
-$('#saveNote').textContent='Cek folder unduhan untuk file Sukasari.'}
+link.href=url;link.download='Cisalak-Hari-'+s.day+'-'+Date.now()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+$('#saveNote').textContent='Cek folder unduhan untuk file Cisalak.'}
 function verifyState(v){
 let check=(b)=>{if(!b)throw Error('Invalid save')},num=(n,a=0,b=1e9)=>Number.isInteger(n)&&n>=a&&n<=b
 function scan(o,path=''){
@@ -1896,6 +1980,7 @@ scan(v)
 check(num(v.day,1)&&num(v.h,7,23)&&num(v.min,0,59)&&num(v.m,-1e9)&&num(v.k)&&num(v.f,0,100)&&num(v.e,0,100)&&num(v.love||0,0,3))
 check(Array.isArray(v.pos)&&v.pos.length===2&&v.pos.every(Number.isFinite))
 let a=v.valley
+if(a.cisalak!=null)check(typeof a.cisalak==='object'&&Object.values(a.cisalak).every(m=>m&&typeof m==='object'&&Object.values(m).every(x=>typeof x==='boolean'||num(x))))
 check(num(a.stage,0,8)&&Array.isArray(a.letters)&&a.letters.length>0&&a.letters.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(t=>typeof t==='string')))
 check(a.friends&&a.visits&&a.mined&&Object.values(a.friends).every(n=>num(n,0,5)))
 check(v.cabin&&typeof v.cabin.name==='string'&&num(v.cabin.theme,0,3)&&v.farm&&Number.isFinite(v.farm.time)&&v.ranch&&num(v.ranch.day)&&num(v.ranch.dirt,0,3))
