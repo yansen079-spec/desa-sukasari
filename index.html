@@ -279,7 +279,7 @@ if(!free(x,z)){x=-14;z=32.35;look=yaw=0}
 routineTick(0)
 render();persist();journalHUD()}
 
-function employee(X,Z,k){let p=badge(person(k),staffNames.shift());p.position.set(X,.05,Z);box(0,1.9,.1,.65,.12,.6,k,false,p)}
+function employee(X,Z,k){let p=badge(person(k),staffNames.shift());p.position.set(X,.05,Z);}
 function facade(X,Y,title,w){box(X,Y,-3.68,w+.25,w*.2+.16,.24,dark);sign(X,Y,-3.54,title,w)}
 function buildStreet(){
 // Boarding house with an outdoor gallery and hanging laundry
@@ -1046,6 +1046,10 @@ box(0,.45,0,.66,.64,.86,i%2?white:straw,false,p,leaf)
 box(0,.84,.32,.44,.49,.43,white,false,p,leaf)
 box(0,.83,.59,.31,.12,.27,0xff9933,false,p)
 for(let a of [-1,1])box(a*.13,.9,.49,.062,.066,.07,ink,false,p)
+box(0,.645,.25,.34,.42,.345,i%2?white:straw,false,p,leaf)
+for(let side of [-1,1])box(side*.26,.476,-.036,.21,.316,.578,i%2?0xeacfa0:0xbc7329,false,p,leaf)
+let wake=new T.Mesh(new T.RingGeometry(.94,1,24),new T.MeshBasicMaterial({color:0xaffff1,transparent:true,opacity:.57,depthWrite:false}))
+wake.rotation.x=-Math.PI/2;wake.scale.set(.41,.595,1);wake.position.set(0,.344,-.078);p.add(wake)
 birds.push(p)}
 function farmInit(){
 s.farm??={time:0,land:[null,null,null],stock:[0,0,0,0]}
@@ -1109,7 +1113,7 @@ row.scale.y=v.water?Math.max(.24,1-(v.ready-s.farm.time)/crops[v.id][2]):.19
 row.scale.y=Math.min(1,row.scale.y);grain.visible=ripe
 if(ripe&&!v.told){v.told=true;alertCity('Petak '+(i+1)+' siap dipanen!')}
 if(ripe)for(let fruit of grain.children)fruit.material=materials[crops[v.id][4]]??=new T.MeshLambertMaterial({color:crops[v.id][4]})})
-birds.forEach((p,i)=>{let a=citySeconds*.47+i*1.12;p.position.set(9+4*Math.sin(a),.06+.036*Math.sin(a*8),49+1.12*Math.cos(a));p.rotation.y=a+Math.PI/2})
+birds.forEach((p,i)=>{let a=citySeconds*.47+i*1.12;p.position.set(9+4*Math.sin(a),-.29+.013*Math.sin(a*8),49+1.12*Math.cos(a));p.rotation.y=Math.atan2(4*Math.cos(a),-1.12*Math.sin(a))})
 }
 
 const course=[[4,9],[28,9],[37,16],[9,16],[-19,16],[-34,8],[-13,3],[4,9]]
@@ -1867,11 +1871,88 @@ if(!seen.has(id)&&footCell(m,n)){seen.add(id);q.push([m,n,i])}
 let road=[]
 while(end>=0){let [u,v,k]=q[end];road.push([u,v]);end=k}
 road.reverse();walkingCache.set(key,road);walkingCache.set(to+'>'+from,road.slice().reverse());return road}
+const hairStyles={
+'Ayu':[0xd65f70,0x452837,0xffdc75,0],
+'Nabila':[0x287f75,0x193c47,0xffcb87,1],
+'Mpok Ningsih':[0xc44636,0x372433,0xffc554,2],
+'Bu Ratna':[0x597c42,0xb6593a,0xffeca1,1],
+'Nara':[0xd26c32,0x3e2821,0x92e5ce,3],
+'Bu Sari':[0x8474aa,0x302339,0xffdcaa,2],
+'Bu Tini':[0x315a78,0x62958e,0xffda96,1],
+'Bu Yati':[0xae5240,0x403133,0xffca4e,2],
+'Bu Rini':[0x496496,0x392722,0xe9b567,3],
+'Sinta':[0x319984,0x362c35,0xffeaab,0],
+'Laras':[0xa76593,0x582f25,0xffd684,3],
+'Mira':[0xe19c35,0x302339,0xffedd7,0],
+'Intan':[0x954871,0x342332,0x9adad4,3],
+'Ratih':[0x368688,0x733758,0xfbe09c,1]}
+const flare=new T.CylinderGeometry(.285,.39,.45,8)
+function outfit(p,name,r){
+let female=hairStyles[name],senior=name==='Mbah Sastro',child=name==='Rio'
+let [shirt,hair,trim,style]=female||[p.children[0].material.color.getHex(),senior?0xb7afa0:0x30232a,0xffdc9e,4]
+let add=(x,y,z,w,h,d,k,g=cube)=>box(x,y,z,w,h,d,k,false,p,g)
+let mat=k=>materials[k]??=new T.MeshLambertMaterial({color:k,flatShading:true})
+let [body,face,top,l,rEye]=p.children
+body.material=mat(shirt);top.material=mat(hair)
+body.scale.x=female?.55:.65
+for(let i=0;i<2;i++){
+let a=r.arms[i];a.position.x=(i?1:-1)*(female?.335:.396);a.children[0].material=mat(shirt)
+}
+add(0,1.485,.234,.094,.026,.018,0x994844)
+add(0,1.71,-.205,.53,.31,.115,hair)
+if(female){
+p.scale.set(.95,style===2?.95:.975,.96)
+let skirt=add(0,.733,0,1,1,.78,style===3?0x30405b:shirt,flare)
+skirt.rotation.y=Math.PI/8
+add(0,.95,0,.57,.085,.395,trim)
+add(0,1.29,.195,.28,.1,.04,trim,leaf)
+for(let side of [-1,1]){
+add(side*.24,1.685,0,.085,.32,.49,hair)
+add(side*.148,1.548,.237,.07,.03,.016,0xd87864)
+}
+if(style===1){
+add(0,1.54,-.145,.68,.83,.55,hair,leaf)
+add(0,1.345,.03,.69,.17,.51,hair)
+add(0,1.24,.21,.47,.3,.074,hair,leaf)
+add(.16,1.305,.25,.068,.068,.04,trim,leaf)
+}else{
+add(-.09,1.78,.235,.348,.12,.063,hair).rotation.z=.18
+if(style===0){
+add(0,1.48,-.244,.55,.722,.19,hair)
+for(let a of [-1,1])add(.23+a*.064,1.783,.26,.15,.132,.09,trim,leaf)
+add(.23,1.78,.302,.075,.078,.05,white,leaf)
+}else if(style===2){
+add(0,1.88,-.295,.41,.395,.4,hair,leaf)
+add(0,1.86,-.33,.53,.043,.05,trim).rotation.z=.29
+add(0,1,.195,.406,.49,.042,cream)
+}else{
+add(0,1.76,-.305,.215,.15,.202,trim)
+add(0,1.46,-.378,.283,.625,.254,hair,leaf).rotation.x=.22
+}
+}
+}else{
+add(0,.8,0,.667,.105,.39,0x503b32)
+add(0,.8,.203,.103,.079,.024,trim)
+if(/Pak Hendra|Pak RT|Pak Arif/.test(name)){
+add(0,1.955,0,.556,.23,.526,0x192638)
+add(0,1.17,.19,.07,.32,.05,0x263344)
+}else if(/Darman|Asep|Sastro|Wiryo/.test(name)){
+add(0,1.91,0,1.014,.081,1.014,0xd79a42,new T.CylinderGeometry(.49,.5,1,10))
+add(0,2.03,0,.68,.26,.68,0xf2bb5c,new T.CylinderGeometry(.18,.5,1,10))
+}else if(/Jali|Fajar|Ucup|Dedi|Gilang|Bimo/.test(name)){
+top.material=mat(shirt);add(0,1.804,.328,.53,.067,.25,shirt)
+}else add(-.09,1.957,0,.325,.1,.44,hair).rotation.z=-.16
+if(/Pak |Bang Jali|Bang Ucup|Mbah/.test(name))add(0,1.526,.25,.243,.054,.058,hair)
+if(senior)add(0,1.388,.177,.365,.26,.198,hair,leaf)
+if(!child)p.scale.y=senior?.935:1.012
+}}
+
 function setupRoutines(){
 family.children[0].visible=false
 townsfolk.forEach((n,i)=>{
 let k=walkers.indexOf(n.p)
 n.bones=k>=0?crowdRig[k]:rig(n.p)
+outfit(n.p,n.name,n.bones);n.label.position.y=2.53
 n.pace=1.18+(i%5)*.095
 n.phase=i
 n.face=n.p.rotation.y
