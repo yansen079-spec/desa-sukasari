@@ -365,7 +365,7 @@ table(X,-9.77,2.65,1.08);pc(X-.5,-10);employee(X+.53,-10.93,0xc22d42)
 }
 buildStreet()
 
-let bike=new T.Group();world.add(bike);bike.position.set(3,0,7)
+let bike=new T.Group();world.add(bike);bike.position.set(3,0,9.4)
 for(let z of [-.7,.7])box(0,.36,z,.26,.72,.72,dark,false,bike,leaf)
 box(0,.68,0,.52,.52,1.5,0xe54939,false,bike);box(0,.99,.3,.5,.15,.9,dark,false,bike);box(0,1.1,-.65,.3,.68,.25,0xe54939,false,bike);box(0,1.39,-.65,1,.1,.15,dark,false,bike)
 let x=0,z=23,yaw=Math.PI,pitch=-.07,height=0,vy=0,keys={},ride=false,drag=false,dlg=$('dialog'),place=-1
@@ -431,7 +431,7 @@ return p}
 let walkers=Array.from({length:8},(_,i)=>person(colors[i%4]))
 person(0xf05a78,family).position.set(-24,0,-10)
 let kid=person(0xffcc35,family);kid.position.set(-25,0,-10);kid.scale.setScalar(.62)
-let car=new T.Group();world.add(car);car.position.set(34,0,6)
+let car=new T.Group();world.add(car);car.position.set(37,0,4)
 box(0,.7,0,1.9,.8,4,0x289dac,false,car);box(0,1.28,.15,1.68,.7,2.2,dark,false,car);box(0,1.68,.15,1.8,.15,2.4,white,false,car)
 for(let a of [-1,1])for(let b of [-1,1]){box(a*.95,.42,b*1.3,.3,.84,.84,0x202334,false,car,leaf);box(a*.65,.8,b*2,.44,.23,.1,b<0?white:0xff5736,false,car)}
 let rain=new T.Group();world.add(rain)
@@ -492,7 +492,7 @@ if(!s.married) add(s.love>=3?'Menikah dengan Ayu':s.love?'Kencan dengan Ayu':'Ke
 if(s.love>=3){if(!s.house)return 'Beli rumah keluarga di sebelah kiri kos dulu.';s.married=true;return 'Selamat menikah! Ayu sekarang tinggal di rumah.'}
 s.love=(s.love||0)+1;return ['','Ayu suka jalan sore. Kalian tukeran nomor.','Kalian makan bakso bareng. Ayu ngajak pacaran!','Ayu siap menikah kalau udah punya rumah.'][s.love]},s.love>=3&&!s.house?0:2)
 if(s.shop||s.catering)add('Kelola pesanan kedai','3 jam · +Rp240.000 · −20 energi',-240,()=>'Pesanan katering selesai!',3,20,15)
-if(!ride)add('Panggil motor','Parkir di jalan terdekat · gratis',0,()=>{bike.position.set(x,0,2);return 'Motor diparkir di jalan depan lu.'})
+if(!ride)add('Panggil motor','Parkir di jalan terdekat · gratis',0,()=>{bike.position.set(Math.max(-36,Math.min(36,x)),0,9.4);return 'Motor diparkir di jalan depan lu.'})
 }
 if(j===4){
 if(!s.house)add('Beli rumah keluarga','Rp1.500.000 · bebas uang kos',1500,()=>{s.house=true;return 'Rumah jadi milik lu! Tekan E untuk dekorasi.'})
@@ -506,8 +506,8 @@ if(j===5){
 add('Jaga kasir','3 jam · +Rp60.000',-60,()=>'Shift kasir selesai!',3,20,15)
 if(!s.shop)add('Beli kedai','Rp850.000 · kelola dari HP',850,()=>{s.shop=true;return 'Kedai resmi buka! Cek pesanan lewat HP.'})}
 if(j===6){
-if(!s.motor)add('Beli motor sport','Rp350.000 · lebih cepat dari motor pinjaman',350,()=>{s.motor=true;bike.position.set(35,0,2);return 'Motor sport siap di depan garasi!'})
-add(s.car?'Panggil mobil':'Beli mobil',s.car?'Gratis':'Rp950.000',s.car?0:950,()=>{s.car=true;car.position.set(35,0,6);return 'Mobil siap di depan garasi. Tekan F untuk naik.'})}
+if(!s.motor)add('Beli motor sport','Rp350.000 · lebih cepat dari motor pinjaman',350,()=>{s.motor=true;bike.position.set(36,0,1);return 'Motor sport siap di depan garasi!'})
+add(s.car?'Panggil mobil':'Beli mobil',s.car?'Gratis':'Rp950.000',s.car?0:950,()=>{s.car=true;car.position.set(37,0,4);return 'Mobil siap di depan garasi. Tekan F untuk naik.'})}
 
 return list}
 
@@ -866,7 +866,7 @@ if(k==='Space'&&!height&&!ride)vy=5
 if(k==='KeyE'&&place>=0&&(!ride||place===7))menu(place)
 if(k==='KeyF'&&(ride||near())){motionX=motionZ=0;ride=!ride;if(ride){x=selected.position.x;z=selected.position.z}else{selected.position.set(x,0,z);selected.rotation.y=facing-Math.PI}selected.visible=!ride}
 }
-function free(a,b){return !(s.cabin?.open===false&&Math.abs(a+14)<1.28&&Math.abs(b-28.67)<.32)&&!(ride&&inCabin(a,b))&&!trailBlocked(a,b)&&a<94&&a>-84&&b<66&&b>(ride?-.9:-14)&&!walls.some(([l,r,t,u])=>a>l-.32&&a<r+.32&&b>t-.32&&b<u+.32)}
+function free(a,b){return !vanCollision(a,b)&&!(s.cabin?.open===false&&Math.abs(a+14)<1.28&&Math.abs(b-28.67)<.32)&&!(ride&&inCabin(a,b))&&!trailBlocked(a,b)&&a<94&&a>-84&&b<66&&b>(ride?-.9:-14)&&!walls.some(([l,r,t,u])=>a>l-.32&&a<r+.32&&b>t-.32&&b<u+.32)}
 const rural=[['Kandang',-29,33.7,19],['Rumahku',-14,29.6,18],['Sawah',-5,31,14],['Pasar',17,29,15],['Dermaga',-9,46,16],['Pondok',12,57,17]]
 const straw=0xe3a94a,earth=0xb97b45,cedar=0x754832
 let seedNo=81
@@ -881,14 +881,46 @@ let blade=box(X-H*bend*.08+Math.sin(ang)*w,H+(i%3)*.34,Z+Math.cos(ang)*w,.95,.39
 blade.rotation.set(.34-i%3*.25,ang,0,'YXZ')}
 for(let i=0;i<3;i++)round(X+i*.28-.25,H-.44,Z-.26,.48,.55,0x966033,leaf)
 box(X,.032,Z,3,.025,2.1,0x699a42,false,world,leaf)}
+const riceWind={value:0}
+function riceClump(){
+let xyz=[],rgb=[]
+function tri(a,b,c,col){
+xyz.push(...a,...b,...c);let v=new T.Color(col)
+for(let j=0;j<3;j++)rgb.push(v.r,v.g,v.b)}
+for(let i=0;i<13;i++){
+let a=i*2.4,u=Math.sin(a),v=Math.cos(a),h=.65+.34*Math.sin(i*17)**2,r=.24+.21*(i%3)/2
+let at=(d,y,w)=>[d*u+w*v,y,d*v-w*u]
+let l=at(.044,0,-.026),b=at(.044,0,.026)
+for(let j=1;j<=4;j++){
+let t=j/4,w=.038*(1-t*t),d=r*t*t,y=h*(1.57*t-.79*t*t)
+let q=at(d,y,-w),p=at(d,y,w),col=[0x506725,0x829326,0xa9ae34,0xc5bd44][j-1]
+tri(l,b,q,col);if(j<4)tri(q,b,p,col);l=q;b=p}
+if(i>=3)continue
+let tip=at(.115,h,0)
+tri(at(.02,0,-.024),at(.02,0,.024),tip,0x94a239)
+for(let j=0;j<7;j++){
+let t=j/7,d=.115+t*.26,y=h+.23*t-.34*t*t
+let end=at(d+.04,y+.026-.097*t,0),m=at(d+.018,y-.035,(j%2?1:-1)*.024)
+tri(at(d,y,-.013),at(d,y,.013),end,0xd79922)
+tri(at(d,y,0),m,at(d+.018,y-.092,0),0xf4be39)
+tri(end,m,at(d+.018,y-.092,0),0xffdc69)
+}} 
+let g=new T.BufferGeometry()
+g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));g.computeVertexNormals()
+return g}
+const riceGeo=riceClump(),riceMat=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
+riceMat.onBeforeCompile=shader=>{
+shader.uniforms.breeze=riceWind
+shader.vertexShader='uniform float breeze;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.x+=position.y*position.y*.063*sin(breeze+instanceMatrix[3].x*.95+instanceMatrix[3].z*.68);')}
 function field(X,Z,w,d,k){
-box(X,.012,Z,w,.065,d,0x7caa47)
-box(X,.046,Z,w-.58,.04,d-.58,0x97b84a)
-for(let i=-w/2+1;i<w/2-.25;i+=1.2){
-box(X+i,.32,Z,.89,.65,d-.81,k,false,world,leaf)
-for(let j=-d/2+1;j<d/2;j+=1.1){
-let stalk=box(X+i,.58+rnd()*.23,Z+j,.29,.65,.32,rnd()>.5?0xe7c353:0xc9d454,false,world,leaf)
-stalk.rotation.z=.28+rnd()*.35}}}
+box(X,.012,Z,w,.065,d,0x94723d)
+box(X,.046,Z,w-.58,.04,d-.58,0x717d38)
+let count=0,pose=new T.Object3D(),mesh=new T.InstancedMesh(riceGeo,riceMat,500)
+for(let i=-w/2+.62;i<w/2-.42;i+=.54)for(let j=-d/2+.63;j<d/2-.48;j+=.55){
+pose.position.set(X+i+.15*(rnd()-.5),.063,Z+j+.15*(rnd()-.5))
+pose.rotation.y=rnd()*6.28;pose.scale.set(1,.82+rnd()*.36,1);pose.updateMatrix()
+mesh.setMatrixAt(count,pose.matrix);mesh.setColorAt(count++,new T.Color(rnd()<.45?0xf3f495:0xfff7d9))}
+mesh.count=count;world.add(mesh)}
 function cottage(X,Z){
 for(let a of [-1,1])for(let b of [-1,1])box(X+a*3.02,.88,Z+b*2.25,.34,1.74,.34,cedar)
 box(X,1.31,Z,7.5,.25,5.46,wood)
@@ -1032,9 +1064,13 @@ for(let [X,Z] of plots){
 box(X,.053,Z,5.66,.08,4.32,0x986839)
 for(let a of [-1,1])box(X+a*2.73,.16,Z,.19,.23,4.34,0xb88f54)
 let row=new T.Group(),grain=new T.Group();world.add(row);row.add(grain)
-row.position.set(X,.11,Z)
+row.position.set(X,.094,Z)
+let rice=new T.InstancedMesh(riceGeo,riceMat,48),plants=new T.Group();row.add(rice,plants);plants.add(grain)
+let pose=new T.Object3D()
+for(let j=0;j<48;j++){pose.position.set((j%8-3.5)*.63,0,(Math.floor(j/8)-2.5)*.65);pose.rotation.y=j*2.4;pose.updateMatrix();rice.setMatrixAt(j,pose.matrix)}
+row.userData={rice,plants}
 for(let a=-2;a<=2;a++)for(let b=-1;b<=1;b++){
-for(let side of [-1,1])box(a,.45,b,.19,.91,.22,0x46923e,false,row,leaf).rotation.z=side*.25
+for(let side of [-1,1])box(a,.45,b,.19,.91,.22,0x46923e,false,plants,leaf).rotation.z=side*.25
 box(a,.88,b,.33,.45,.32,straw,false,grain,leaf)}
 patches.push({row,grain})}
 southSign(-7,1.95,29.87,'KEBUNMU',3.72)
@@ -1108,7 +1144,7 @@ if(fishing&&dlg.open&&dlg.className==='chapter fishing')$('#float').style.left=f
 patches.forEach(({row,grain},i)=>{
 let v=s.farm.land[i];row.visible=!!v;if(!v)return
 if(!v.water&&(s.valley?.stage>=6||(s.day+s.h)%6<2)){v.water=true;v.ready=s.farm.time+crops[v.id][2];alertCity('Hujan ikut menyiram petak '+(i+1)+'!')}
-let ripe=v.water&&v.ready<=s.farm.time
+row.userData.rice.visible=v.id===0;row.userData.plants.visible=v.id!==0;let ripe=v.water&&v.ready<=s.farm.time
 row.scale.y=v.water?Math.max(.24,1-(v.ready-s.farm.time)/crops[v.id][2]):.19
 row.scale.y=Math.min(1,row.scale.y);grain.visible=ripe
 if(ripe&&!v.told){v.told=true;alertCity('Petak '+(i+1)+' siap dipanen!')}
@@ -1155,6 +1191,29 @@ const dropNames=['Kos 07','Warung','Warnet','Koperasi','Rumah','Kedai','Garasi']
 const dropIds=[2,3,4,5,1,6,7]
 const jobs=[['Reguler',45,85,'Satu alamat. Bonus kalau sisa waktu lebih dari 20 detik.'],['Kue susun',30,145,'Dua kali kesenggol, kuenya ambruk.'],['Borongan',38,210,'Dua alamat. Bayaran cair setelah paket kedua.']]
 let citySeconds=0,spawnEvent=20,eventType='',eventLeft=0,impact=0,trip=0,autoSave=0,minuteCarry=0,signal='',signalTime=0
+const lap=120+4*Math.PI
+function vanPose(distance){
+let d=(distance%lap+lap)%lap,side=d<lap/2?1:-1
+d%=lap/2
+let a=Math.max(0,(d-60)/2)
+return {u:side*(d<=60?d-30:30+2*Math.sin(a)),v:4-side*2*Math.cos(a),yaw:(side===1?0:Math.PI)-a}}
+function vanBlocked(p){
+let sn=Math.sin(p.yaw),cs=Math.cos(p.yaw)
+function hits(u,v,r){
+let dx=u-p.u,dz=v-p.v
+return Math.abs(cs*dx-sn*dz)<2.06+r&&Math.abs(sn*dx+cs*dz)<1.04+r}
+if(height<1.5&&hits(x,z,ride?2.2:.5))return true
+if([car,bike].some(o=>o.visible&&hits(o.position.x,o.position.z,o===car?2.13:1.1)))return true
+return vans.some(o=>o.g!==p.self&&hits(o.g.position.x,o.g.position.z,2.32))}
+function driveVan(v,dt){
+let speed=v.offset%(lap/2)>58?2.65:v.speed;let next=vanPose(v.offset+dt*speed);next.self=v.g
+if(eventType!=='macet'&&!vanBlocked(next))v.offset=(v.offset+dt*speed)%lap
+let p=vanPose(v.offset)
+v.g.position.set(p.u,0,p.v);v.g.rotation.y=p.yaw}
+function vanCollision(a,b){
+return vans.some(({g})=>{
+let u=a-g.position.x,v=b-g.position.z,c=Math.cos(g.rotation.y),sn=Math.sin(g.rotation.y)
+return Math.abs(u*c-v*sn)<(ride?3.26:2.21)&&Math.abs(u*sn+v*c)<(ride?1.94:1.23)})}
 const vans=[]
 for(let i=0;i<2;i++){
 let g=new T.Group();world.add(g)
@@ -1172,7 +1231,8 @@ box(j*1.28,.41,side*.94,.34,.34,.08,cream,false,g,leaf)}
 box(1.94,.8,side*.53,.08,.22,.32,0xfff1a0,false,g)
 box(-1.51,.9,side*.8,.56,.32,.03,cream,false,g)}
 g.rotation.y=dir>0?0:Math.PI
-vans.push({g,lane,dir,speed:[6,7,6,8,5][i],offset:[3,28,48,64,51][i]})}
+vans.push({g,lane,dir,speed:5.5,offset:12+i*lap/2})}
+for(let v of vans)driveVan(v,0)
 function carton(parent,a,b,c,size){
 box(a,b,c,size,size*.84,size,0xd98743,false,parent)
 box(a,b,c,size*.23,size*.86,size*1.02,0xffde91,false,parent)
@@ -1189,14 +1249,39 @@ world.add(carry,pointer,chicken,cart)
 carton(carry,0,0,0,.61)
 box(0,0,0,.68,.65,.68,0xffcd45,false,pointer,new T.ConeGeometry(.5,1,5)).rotation.x=Math.PI
 box(0,.7,0,.2,.85,.2,0xffcd45,false,pointer)
-box(0,.49,0,.82,.73,.96,cream,false,chicken,leaf)
-box(0,.95,.3,.52,.53,.54,white,false,chicken,leaf)
-box(0,1.22,.28,.18,.2,.39,0xd83b35,false,chicken)
-box(0,.94,.6,.25,.16,.25,0xffb53c,false,chicken)
+function hen(g,head,legs,pale){
+let oval=new T.SphereGeometry(.5,12,8)
+function part(x,y,z,w,h,d,c,parent=g,shape=oval){
+return box(x,y,z,w,h,d,c,false,parent,shape)}
+let brown=pale?0xecc588:0x984322,gold=pale?0xffe5ae:0xe09139
+part(0,.515,0,.635,.598,.93,brown).rotation.x=-.13
+part(0,.49,.156,.557,.546,.691,gold)
+for(let i=-2;i<=2;i++){
+let f=part(.066*i,.776-.043*Math.abs(i),-.468,.112,.71-.067*Math.abs(i),.185,i%2?0x204d45:0x172f34)
+f.rotation.x=-.63;f.rotation.z=-i*.135}
+head.position.set(0,.58,.235)
+part(0,.184,.064,.372,.62,.391,gold,head).rotation.x=.32
+part(0,.438,.152,.346,.362,.394,gold,head)
+for(let j=0;j<4;j++)part(0,.613+.033*Math.sin(j),.02+.075*j,.094,.158,.126,0xd82f26,head)
+part(0,.422,.387,.155,.222,.123,0xf9af22,head,new T.ConeGeometry(.5,1,7)).rotation.x=Math.PI/2
 for(let a of [-1,1]){
-box(.15*a,.21,0,.09,.41,.09,0xffaf28,false,chicken)
-box(.15*a,1,.5,.08,.08,.08,ink,false,chicken)
-box(.42*a,.56,0,.13,.45,.55,0xd99541,false,chicken,leaf)}
+part(.049*a,.322,.299,.082,.172,.086,0xb8201a,head)
+part(a*.153,.47,.226,.059,.07,.067,0x211613,head)
+part(a*.175,.484,.24,.019,.022,.019,white,head)
+part(.27*a,.54,-.049,.18,.394,.67,brown)
+for(let j=0;j<4;j++)part(.327*a,.477+.044*j,-.122-.038*j,.062,.114,.451,j%2?brown:gold).rotation.x=.31
+let foot=new T.Group();legs.push(foot);g.add(foot);foot.position.x=a*.124
+part(0,.263,0,.16,.244,.19,brown,foot)
+part(0,.135,0,.052,.244,.054,0xe6a035,foot,cube)
+for(let j=-1;j<=1;j++)part(.043*j,.021,.061,.033,.042,.17,0xffae28,foot).rotation.y=j*.59
+part(0,.018,-.044,.034,.036,.103,0xe49622,foot)
+}}
+function henMotion(head,legs,t,walk,peck){
+head.rotation.x=peck*1.58+.06*Math.sin(t)
+head.position.y=.58-.085*peck+.023*Math.cos(t*2)*walk
+head.position.z=.235+.038*Math.sin(t)*walk
+legs.forEach((l,i)=>{let a=t+i*Math.PI;l.position.y=.088*Math.max(0,Math.sin(a))*walk;l.position.z=-.118*Math.cos(a)*walk})}
+const runnerHead=new T.Group(),runnerFeet=[];chicken.add(runnerHead);hen(chicken,runnerHead,runnerFeet,true)
 cart.position.set(10,0,10)
 box(0,.78,0,2.15,.99,.91,0xe6a34a,false,cart)
 for(let a of [-1,1]){
@@ -1313,16 +1398,11 @@ render()}
 if(autoSave>2){autoSave=0;persist()}
 }
 runTrial(dt)
-for(let v of vans){
-v.g.visible=true
-if(eventType!=='macet')v.offset=(v.offset+dt*v.speed)%92
-let u=v.dir*(v.offset-46)
-v.g.position.set(u,0,v.lane)
-if(dt&&impact<=0&&eventType!=='macet'&&Math.abs(x-u)<2.04&&Math.abs(z-v.lane)<1.02&&height<1.2)stumble()}
+for(let v of vans)driveVan(v,dt)
 chicken.visible=eventType==='ayam';cart.visible=eventType==='bakso'
 let t=citySeconds*.36
-chicken.position.set(12*Math.sin(t),.13*Math.abs(Math.sin(t*22)),10+.82*Math.sin(t*3))
-chicken.rotation.y=Math.cos(t)>0?Math.PI/2:-Math.PI/2
+chicken.position.set(12*Math.sin(t),.008,10+.82*Math.sin(t*3))
+chicken.rotation.y=Math.atan2(12*Math.cos(t),2.46*Math.cos(t*3));henMotion(runnerHead,runnerFeet,t*36,1,0)
 carry.visible=!!s.run?.held
 if(carry.visible){
 let a=ride?facing:hero.rotation.y
@@ -1399,7 +1479,7 @@ function critter(type,px,pz,scale){
 let g=new T.Group(),head=new T.Group(),legs=[],bird=type<2,cow=type===3,k=[0xb75f2d,0xf8edd3,0xb6906a,0xfff5de][type],black=0x392d27
 world.add(g);g.add(head);g.scale.setScalar(scale)
 function part(a,b,c,w,h,d,color,par=g,shape=leaf){return box(a,b,c,w,h,d,color,false,par,shape)}
-if(bird){
+if(type===0)hen(g,head,legs,px>-32);else if(bird){
 part(0,.52,0,.68,.64,.95,k)
 head.position.set(0,.7,.29)
 part(0,.12,0,.37,.45,.4,k,head)
@@ -1437,7 +1517,11 @@ if(!g.visible)continue
 let u=t*.34+phase,walk=Math.max(0,Math.sin(t*.43+phase))
 let d=u-.68*Math.cos(t*.43+phase)
 g.position.set(px+Math.sin(d)*.95,.083,pz+Math.cos(d)*.72)
-g.rotation.y=d+Math.PI/2
+g.rotation.y=Math.atan2(.95*Math.cos(d),-.72*Math.sin(d))
+if(type===0){
+let pace=.34+.2924*Math.sin(t*.43+phase)
+henMotion(head,legs,d*12,Math.min(1,pace*2.4),pace<.22?Math.max(0,Math.sin(t*5+phase))**3*Math.min(1,(.22-pace)*13):0)
+continue}
 head.rotation.x=.12+Math.max(0,Math.sin(t*2+phase))*(type<2?1:.7)
 legs.forEach((l,i)=>l.rotation.x=Math.sin(t*5+phase)*.34*(i===0||i===3?1:-1)*walk)
 }}
@@ -1954,10 +2038,10 @@ let k=walkers.indexOf(n.p)
 n.bones=k>=0?crowdRig[k]:rig(n.p)
 outfit(n.p,n.name,n.bones);n.label.position.y=2.53
 n.pace=1.18+(i%5)*.095
-n.phase=i
+n.errand=i;n.phase=i
 n.face=n.p.rotation.y
 n.stops=dayPlans[n.name].split(' ').reduce((arr,t,j,words)=>{
-if(j%2)arr.push({arrive:Number(words[j-1])*60,key:t})
+if(j%2)arr.push({arrive:Number(words[j-1])*60+(placesOfDay[t][0]==='Pasar Pagi'&&Number(words[j-1])>7?(i*7%23)-11:0),key:t})
 return arr},[])})
 }
 function minsNow(){return s.h*60+(s.min||0)+minuteCarry}
@@ -1993,16 +2077,45 @@ if(road.length<2)return at
 let u=(time-leave)/(b.arrive-leave)*(road.length-1),j=Math.min(road.length-2,Math.floor(u)),frac=u-j
 let [cx,cz]=road[j],[dx,dz]=road[j+1]
 return {x:cx+(dx-cx)*frac,z:cz+(dz-cz)*frac,angle:Math.atan2(dx-cx,dz-cz),moving:true,label:'Menuju '+placesOfDay[b.key][0],i}}
+function browseMarket(n,at,time){
+if(at.moving||at.label!=='Pasar Pagi')return
+let stops=agenda(n),stop=stops[at.i],next=stops[at.i+1],left=next?departure(n,stop,next)-time:99
+let t=time-stop.arrive,phase=t+n.errand*7.73,period=11+n.errand%6,round=Math.floor(phase/period)
+let seats=[[10.6,28.5],[13.3,29.1],[16,28.55],[18.6,28.6],[20.9,28.7],[23.5,29],[22.8,31.4],[19.6,30.9],[17.4,32.1],[15.5,30.5],[12.8,32],[10.3,30.7]]
+let j=(round+n.errand*5+s.day)%seats.length
+let [a,b]=seats[j],[c,d]=seats[(j+1)%seats.length]
+let f=Math.min(1,(phase%period)/4.5),blend=Math.max(0,Math.min(1,t/6,left/6))
+let dx=a+(c-a)*f-at.x,dz=b+(d-b)*f-at.z
+at.x+=dx*blend;at.z+=dz*blend
+at.moving=f<1||blend<1
+at.angle=blend<1?Math.atan2(dx,dz)+(left<6?Math.PI:0):f<1?Math.atan2(c-a,d-b):Math.atan2((at.x<14.5?12:at.x<19.5?17:22)-at.x,27-at.z)
+at.shopping=true}
+function clearLabels(){
+let seen=[]
+for(let n of townsfolk.filter(o=>o.label.visible&&o.p.visible).sort((a,b)=>a.p.position.distanceTo(cam.position)-b.p.position.distanceTo(cam.position))){
+let p=n.p.position.clone();p.y+=n.label.position.y*n.p.scale.y
+let depth=-p.clone().applyMatrix4(cam.matrixWorldInverse).z
+if(depth<=0){n.label.visible=false;continue}
+p.project(cam)
+let w=cam.projectionMatrix.elements[0]*1.93/depth,h=cam.projectionMatrix.elements[5]*.52/depth
+if(seen.some(o=>Math.abs(o.x-p.x)<(w+o.w)/2&&Math.abs(o.y-p.y)<(h+o.h)/2))n.label.visible=false
+else seen.push({x:p.x,y:p.y,w,h})}}
 function routineTick(dt){
-let time=minsNow(),occupied=new Set()
+let time=minsNow(),occupied=new Set(),buyers=[]
 for(let n of townsfolk){
 let p=n.p,at=positionAt(n,time)
-if(!at.moving){
+browseMarket(n,at,time)
+if(at.shopping){
+for(let o of buyers){
+let dx=at.x-o.x,dz=at.z-o.z,len=Math.hypot(dx,dz)
+if(len<1.25){at.x+=(len?dx/len:1)*(1.25-len);at.z=Math.max(28.4,at.z+(len?dz/len:0)*(1.25-len))}}
+buyers.push(at)}
+if(!at.moving&&!at.shopping){
 for(let [a,b] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]]){
 let u=at.x+a,v=at.z+b,key=u+','+v
 if(!occupied.has(key)&&footCell(u,v)){occupied.add(key);at.x=u;at.z=v;break}}}
 n.at=at
-let face=at.moving?at.angle:n.face
+let face=at.moving||at.shopping?at.angle:n.face
 let dist=Math.hypot(x-at.x,z-at.z)
 if(!at.moving&&dist<3)face=Math.atan2(x-at.x,z-at.z)
 p.rotation.y=turn(p.rotation.y,face,13,dt)
@@ -2115,8 +2228,7 @@ if(region)hint='E · '+region[0]
 if(pal)hint+=(hint?'　':'')+'T · '+pal.name
 if($('#tip').textContent!==hint)$('#tip').textContent=hint
 
-driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);renderer.render(world,cam);requestAnimationFrame(loop)}
+driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);riceWind.value=citySeconds*1.85;cam.updateMatrixWorld();clearLabels();renderer.render(world,cam);requestAnimationFrame(loop)}
 dlg.oncancel=e=>{if(menuLock)e.preventDefault();else prologueAt=null}
 batchTown();naturalLight();villageStart();requestAnimationFrame(loop)
 </script>
-
