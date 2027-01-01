@@ -245,7 +245,7 @@ box(X+a*(gap+.04),1.52,-3.84,.16,3,.23,oak)}
 box(X,H-.12,-8,9.15,.2,8.16,cream)
 for(let i=0;i<8;i++)box(X,.054,-4.5-i,8.8,.008,.026,oak)
 }
-const neighbors=[],staffNames=['Bu Sari','Ayu','Mas Jati','Bang Dedi','Pak Jono','Bu Tini','Bu Yati','Mas Agus']
+const neighbors=[],staffNames=[null,'Ayu',null,null,null,'Bu Tini','Bu Yati','Mas Agus']
 function badge(p,name,line){
 let cv=document.createElement('canvas');cv.width=384;cv.height=88
 let ctx=cv.getContext('2d');ctx.fillStyle='#173b30';ctx.fillRect(0,0,384,88);ctx.fillStyle='#fff2bf';ctx.font='bold 54px Arial';ctx.textAlign='center';ctx.fillText(name,192,62,352)
@@ -267,6 +267,12 @@ if(dist<range){best=n;range=dist}}
 return best}
 function newValley(){
 s.valley??={stage:0,rock:0,catch:0,visits:{},letters:[],mined:{},friends:{},festival:0}
+let invitations=s.valley.invites
+if(invitations){
+for(let w of Object.keys(invitations)){
+if(citizenByName.has(w))continue
+let alt=['Bimo','Laras','Ujang','Intan','Pak Wiryo','Raka'].find(w=>!invitations[w])
+if(alt){delete invitations[w];invitations[alt]=true}}}
 if(!s.valley.letters.length){
 s.valley.letters.push(['Nara','Aku tinggal di dekat sawahmu. Kemarin aliran air berhenti. Ketemu aku di depan rumah, ya?'])
 s.n='Ikuti rute Nara atau tekan G untuk lihat jadwal. Tekan T buat ngobrol.'
@@ -298,10 +304,10 @@ s.n=who+' · '+line
 render();persist();journalHUD();alertCity(goals[v.stage][1],6)}
 function journal(){
 let v=s.valley,g=goals[v.stage]
-showPanel('Mata Air Cisalak','<small>Hari '+s.day+' · '+g[0]+'</small><p>'+g[1]+'</p><p>Kristal '+v.rock+'　·　Ikan danau '+v.catch+'　·　Kenalan '+Object.keys(v.friends).length+'</p>',
+showPanel('Mata Air Cisalak','<small>Hari '+s.day+' · '+g[0]+'</small><p>'+g[1]+'</p><p>Kristal '+v.rock+'　·　Ikan danau '+v.catch+'　·　Kenalan '+Object.keys(v.friends).filter(w=>citizenByName.has(w)).length+'</p>',
 btn('Jadwal warga','G · Jam kedatangan, tujuan, dan GPS','listResidents()')+(storyGPS()>=0?btn('Tandai di peta','Ikuti rute kuning','pinMap(storyGPS())'):'')+
 v.letters.slice().reverse().map(([who,line])=>'<div class=bubble><small>'+who+'</small>'+line+'</div>').join('')+
-'<p>Warga yang lu kenal</p>'+Object.entries(v.friends).map(([name,value])=>'<small>'+name+'　'+'♥'.repeat(value)+'</small>').join(''),'phone log')}
+'<p>Warga yang lu kenal</p>'+Object.entries(v.friends).filter(([w])=>citizenByName.has(w)).map(([name,value])=>'<small>'+name+'　'+'♥'.repeat(value)+'</small>').join(''),'phone log')}
 function greet(n){
 if(!n)return
 gesture(n)
@@ -406,7 +412,7 @@ if(!free(x,z)){x=-14;z=32.35;look=yaw=0}
 routineTick(0)
 render();persist();journalHUD()}
 
-function employee(X,Z,k){let p=badge(person(k),staffNames.shift());p.position.set(X,.05,Z);}
+function employee(X,Z,k){let w=staffNames.shift();if(!w)return;let p=badge(person(k),w);p.position.set(X,.05,Z);}
 function facade(X,Y,title,w){box(X,Y,-3.68,w+.25,w*.2+.16,.24,dark);sign(X,Y,-3.54,title,w)}
 function buildStreet(){
 // Boarding house with an outdoor gallery and hanging laundry
@@ -555,7 +561,7 @@ for(let a of [-1,1])box(a*.14,.4,0,.22,.8,.25,dark,false,p)
 box(0,1,0,.62,.7,.36,k,false,p);box(0,1.6,0,.48,.52,.46,0xf0ae7b,false,p);box(0,1.87,0,.53,.18,.5,dark,false,p)
 for(let a of [-1,1]){box(a*.1,1.62,.24,.05,.06,.04,dark,false,p);box(a*.38,1,0,.14,.59,.23,0xf0ae7b,false,p)}
 return p}
-let walkers=Array.from({length:8},(_,i)=>person(colors[i%4]))
+let walkers=[0,1,4,5].map(i=>person(colors[i%4]))
 person(0xf05a78,family).position.set(-24,0,-10)
 let kid=person(0xffcc35,family);kid.position.set(-25,0,-10);kid.scale.setScalar(.62)
 let car=new T.Group();world.add(car);car.position.set(37,0,4)
@@ -596,7 +602,7 @@ let choices=[]
 function item(title,caption,hours,energy,food,price,done){
 choices.push(actions.push([title,caption,0,hours,energy,food,price,done])-1)}
 if(j===0)item('Tidur siang di kasur','1 jam · +20 energi',1,-20,3,0,()=>'Bangun lebih segar setelah tidur siang.')
-if(j===1)item('Pesan es teh','Rp3.000 · +10 energi',1,-10,0,3,()=>'Es teh Bu Sari emang paling pas buat istirahat.')
+if(j===1)item('Pesan es teh','Rp3.000 · +10 energi',1,-10,0,3,()=>'Es teh Mpok Ningsih emang paling pas buat istirahat.')
 if(j===2)item('Main bareng di warnet','Rp8.000 · 1 jam · +25 energi',1,-25,6,8,()=>'Menang tipis di ronde terakhir!')
 if(j===3)item('Beli bekal roti','Rp9.000 · simpan di HP → Tas',0,0,0,9,()=>{s.bread=(s.bread||0)+1;return 'Roti masuk tas. Bisa dimakan kapan aja.'})
 if(j===4&&s.decor)item('Nonton TV di sofa','1 jam · +30 energi',1,-30,3,0,()=>'Satu episode cukup. Energi lu balik lagi.')
@@ -1873,7 +1879,7 @@ html='<b>'+(r.held?remain+' dtk · '+dropNames[order]:'Ambil di Pos Kilat')+'</b
 if(r.held)html+='<div class=bar><div style="width:'+Math.max(0,r.left/jobs[r.type][1]*100)+'%;background:'+(remain<=10?'#ff795a':'#61edbf')+'"></div></div>'}
 else html='<small>Q　Kurir · '+(s.done||0)+' paket terkirim</small>'
 if($('#rush').innerHTML!==html)$('#rush').innerHTML=html
-let note=signalTime>0?signal:eventType==='ayam'?'Ayam Pak RT lepas! E tangkap di trotoar selatan · '+Math.ceil(eventLeft)+' dtk':eventType==='bakso'?'Bakso gratis! E dekat gerobak di selatan warnet · '+Math.ceil(eventLeft)+' dtk':eventType==='macet'?'Angkot pada ngetem! Cari celah lewat trotoar.':''
+let note=signalTime>0?signal:eventType==='ayam'?'Ayam Bang Jali lepas! E tangkap di trotoar selatan · '+Math.ceil(eventLeft)+' dtk':eventType==='bakso'?'Bakso gratis! E dekat gerobak di selatan warnet · '+Math.ceil(eventLeft)+' dtk':eventType==='macet'?'Angkot pada ngetem! Cari celah lewat trotoar.':''
 if($('#flash').textContent!==note)$('#flash').textContent=note
 }
 function stumble(){
@@ -1893,7 +1899,7 @@ return ''}
 function cityInteract(){
 if(handoff())return true
 if(!nearbyEvent())return false
-if(eventType==='ayam'){s.m+=35;s.n='Pak RT ngasih Rp35.000. Ayamnya ternyata namanya Nugget.'}
+if(eventType==='ayam'){s.m+=35;s.n='Bang Jali ngasih Rp35.000. Ayamnya ternyata namanya Nugget.'}
 else {s.f=Math.min(100,s.f+55);s.e=Math.min(100,s.e+15);s.n='Bakso traktiran abang keliling. +55 kenyang, +15 energi!'}
 eventLeft=0;eventType='';signalTime=0;render();persist();return true}
 function tickCity(now,elapsed){
@@ -2218,18 +2224,18 @@ const residents=[
 ['Laras','Lampion paling cantik kalau dilihat dari pematang.'],
 ['Pak Wawan','Pakan ternak bisa dibuat dari jagung lho.'],
 ['Mira','Di kota, Raka nerima kristal dari tambang.']]
-walkers.forEach((p,i)=>badge(p,...residents[i]))
+walkers.forEach((p,i)=>badge(p,...residents[[0,1,4,5][i]]))
 badge(family.children[0],'Ayu','Kita masak dari hasil panen hari ini, yuk.')
 badge(kid,'Rio','Aku mau lihat bebek di dekat jembatan!')
 local('Nara',-11,31,0xc65e36,'Kalau saluran irigasi ini hidup lagi, kita bisa bikin pesta panen.',-.77)
 local('Pak Wiryo',-64,31,0x3d7569,'Tambang sekali per batu. Besok kristal baru tumbuh di celah yang sama.',1.8)
 local('Raka',70,4.3,0x396baf,'Aku bisa memperbaiki kincir. Cari dulu bagian yang hilang di danau.')
 local('Intan',59.4,32.65,0x994974,'Lempar kail dari ujung dermaga. Ada sesuatu di bawah sana.',.82)
-local('Niko',84,10,0x156658,'Lampu kota kalau malam kelihatan dari danau.',-1.54)
-local('Ratih',56,10,0xe89628,'Aku beli sayur dari desa tiap pagi.')
-local('Bu Rini',-25,31,0x5b648c,'Jangan lupa bersihkan kandang tiap tiga hari produksi.')
-local('Gilang',-3.2,11.4,0x298e86,'Mau cari tambahan? Tekan Q dan ambil order di pos.')
-local('Pak Arif',5,-9,0xa06344,'Komputer di sini bisa buat latihan desain.')
+
+
+
+
+
 local('Mas Bayu',-46,-2,0x804544,'Kalau motor mogok, pesan bensin dari HP.')
 const rockNodes=[],caveLamp=new T.PointLight(0x6dcfff,23,12,1.45)
 world.add(caveLamp)
@@ -2333,7 +2339,7 @@ routineTick(dt)
 
 const placesOfDay={
 teras:['Teras rumahmu',-11,31],padi:['Petak sawah',-7,29],pasar:['Pasar Pagi',16,30],danau:['Danau Lazuardi',59,33],
-kos:['Depan kos',-15,-1],makan:['Warung Bu Sari',-5,-6],lapak:['Warung Bu Sari',-4,-8],toko:['Koperasi',15,-7],komputer:['Warnet',5,-6],
+kos:['Depan kos',-15,-1],makan:['Warung Mpok Ningsih',-5,-6],lapak:['Warung Mpok Ningsih',-4,-8],toko:['Koperasi',15,-7],komputer:['Warnet',5,-6],
 ronda:['Pos Kilat',-3,12],pos:['Depan Pos Kilat',-5,9],bus:['Terminal',-34,15],stasiun:['Halte terminal',-29,15],
 kopi:['Kedai Senja',25,-6],terasKopi:['Teras kedai',24,-1],taman:['Taman',43,4],pohon:['Taman',47,9],bengkel:['Garasi',35,-6],
 kandang:['Kandang',-29,34],jembatan:['Jembatan',1,49],pondok:['Pondok bambu',11,56],kail:['Dermaga sungai',-9,45],
@@ -2343,7 +2349,7 @@ pom:['SPBU',-45,2],sungai:['Tepi sungai',-14,45],kebun:['Kebun jagung',7,34],rum
 bambu:['Jalan sawah',1,33],gapura:['Gapura desa',0,22],bangku:['Bangku taman',45,11],halte:['Jalan Merdeka',12,9],
 panen:['Pasar Pagi',20,30],teh:['Kedai Senja',26,-8],ikan:['Dermaga danau',62,34],barat:['Kandang',-25,31],
 timur:['Pasar Pagi',12,30],parkir:['Garasi',34,-1],kios2:['Pasar Pagi',22,29],kandang2:['Kandang',-31,34],
-kos2:['Kos 07',-15,-7],rumah2:['Teras rumah keluarga',-24,-1],jajan:['Warung Bu Sari',-6,-1],bensin:['SPBU',-42,1],
+kos2:['Kos 07',-15,-7],rumah2:['Teras rumah keluarga',-24,-1],jajan:['Warung Mpok Ningsih',-6,-1],bensin:['SPBU',-42,1],
 buku:['Toko buku kota',63,4],hotel:['Hotel Arunika',79,5],desa:['Papan desa',2,24],balai:['Pelataran kota',70,11],
 barat2:['Jalur curug',-59,32],telur:['Pasar Pagi',17,29],bunga:['Taman',43,9],pintu:['Koperasi',16,-1]
 }
@@ -2894,7 +2900,7 @@ const festivalStops=[[2,18],[4,17],[6,17],[8,18],[3,19],[7,19]]
 festivalStops.forEach(([u,v],i)=>placesOfDay['feast'+i]=['Panggung festival',u,v])
 Object.assign(placesOfDay,{guest:['Teras rumahmu',-13,30],shared:['Rumah Bimo & Laras',-16,-7],citylife:['Apartemen Arunika',79,5],chatA:['Pasar Pagi · teras',14,29],chatB:['Pasar Pagi · teras',15,29]})
 function lifeRoute(n,stops){
-let w=n.name,l=villageLife(),f=feast(),k=['Sinta','Bimo','Laras','Bu Tini','Gilang','Pak RT'].indexOf(w)
+let w=n.name,l=villageLife(),f=feast(),k=['Ayu','Bimo','Laras','Kang Dedi','Nabila','Fajar'].indexOf(w)
 if(w==='Bu Ratna'&&s.day%9===4)return [{arrive:420,key:'visitBu Ratna'}]
 if(w==='Mas Agus'&&s.day>=15)return [{arrive:420,key:'citylife'},{arrive:540,key:'kios'},{arrive:1140,key:'citylife'}]
 if(w===visitor())stops=[{arrive:420,key:'gapura'},{arrive:480,key:'guest'},{arrive:600,key:'teras'},...stops.filter(o=>o.arrive>=660)]
@@ -3101,7 +3107,7 @@ stops=lifeRoute(n,stops)
 let sell=traders.indexOf(n.name)
 if(sell>=0&&tanggal().t.getUTCDay()!==1)stops=[{arrive:420,key:'jual'+sell},{arrive:960,key:'jual'+sell},...stops.filter(p=>p.arrive>960)]
 if(s.valley.stage===8&&s.valley.festival===s.day&&n.name!=='Nara'){
-let guest=Object.keys(s.valley.invites||{}).filter(w=>w!=='Nara').indexOf(n.name)
+let guest=Object.keys(s.valley.invites||{}).filter(w=>w!=='Nara'&&citizenByName.has(w)).indexOf(n.name)
 if(guest>=0){
 let code='pesta'+guest
 placesOfDay[code]=['Festival panen',-18+guest*2,33]
