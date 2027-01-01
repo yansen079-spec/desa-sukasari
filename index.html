@@ -44,9 +44,9 @@ select{padding:9px;border-radius:8px}button:disabled{opacity:.35}
 #flash:empty{display:none}@media(max-width:1140px){#flash{top:auto;bottom:167px;max-width:76vw}}
 #river{height:34px;background:#287992;position:relative;border-radius:8px;overflow:hidden;margin:18px 0}#river div{position:absolute;width:20%;height:100%;background:#68cd6c}#float{position:absolute;width:7px;background:white;height:100%}.mode{background:linear-gradient(145deg,#244d3d,#142d29)}.mode h2{color:#ffdb87;font-family:Georgia,serif;font-size:36px}.mode::backdrop{background:#0c2b2152}.atlas svg{max-height:48vh}aside,footer,#mini{background:#173b30ed}
 .roster{width:min(540px,84vw)}.citizens{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:12px}.citizens button{margin:0}.slot{margin:5px 0;padding:9px 12px;border-radius:9px;background:#1a3044}.slot strong{color:#ffcc74;font-size:14px;margin-right:8px}.slot.now{background:#176251}.roster main button:last-child{background:#28445a;color:white}
-#dateID{display:block;color:#f9df95;cursor:pointer;font-size:12px}.bulan{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px;font-size:13px}.bulan>*{padding:6px 0;border-radius:6px}.bulan span{background:#ffffff12}.bulan .today{background:#ffc863;color:#172e26}#notebook{cursor:pointer;color:#ffe3a2;border-top:1px solid #ffffff26;font-size:12px;padding-top:6px;margin-top:7px;max-width:265px}#talkline:not(:empty){position:fixed;bottom:95px;left:50%;transform:translateX(-50%);max-width:70%;background:#fff2d5;color:#3b2a19;border-radius:18px;padding:10px 18px;font-weight:bold;z-index:4}dialog.chapter .quote{line-height:1.48}dialog.chapter button:hover{border-color:#ffe7a6}aside{background:linear-gradient(140deg,#102f2bea,#132837ed);border:1px solid #b2dcbe44;box-shadow:0 5px 18px #142b2233}dialog.moment{position:fixed;top:auto;bottom:3vh;margin:0 auto;max-height:36vh;overflow-y:auto;width:min(600px,84vw)}dialog.moment::backdrop{background:linear-gradient(transparent 50%,#09192799)}dialog.moment button{display:inline-block;width:auto;margin-right:8px}body:has(dialog.moment[open]) :is(aside,#mini,#tip,#flash){visibility:hidden}</style>
+#dateID{display:block;color:#f9df95;cursor:pointer;font-size:12px}.bulan{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px;font-size:13px}.bulan>*{padding:6px 0;border-radius:6px}.bulan span{background:#ffffff12}.bulan .today{background:#ffc863;color:#172e26}#notebook{cursor:pointer;color:#ffe3a2;border-top:1px solid #ffffff26;font-size:12px;padding-top:6px;margin-top:7px;max-width:265px}#talkline:not(:empty){position:fixed;bottom:95px;left:50%;transform:translateX(-50%);max-width:70%;background:#fff2d5;color:#3b2a19;border-radius:18px;padding:10px 18px;font-weight:bold;z-index:4}dialog.chapter .quote{line-height:1.48}dialog.chapter button:hover{border-color:#ffe7a6}aside{background:linear-gradient(140deg,#102f2bea,#132837ed);border:1px solid #b2dcbe44;box-shadow:0 5px 18px #142b2233}dialog.moment{position:fixed;top:auto;bottom:3vh;margin:0 auto;max-height:36vh;overflow-y:auto;width:min(600px,84vw)}dialog.moment::backdrop{background:linear-gradient(transparent 50%,#09192799)}dialog.moment button{display:inline-block;width:auto;margin-right:8px}body:has(dialog.moment[open]) :is(aside,#mini,#tip,#flash){visibility:hidden}#bambooHUD{position:fixed;bottom:73px;left:50%;transform:translateX(-50%);background:#123634ed;color:#ffe195;padding:11px 17px;border:1px solid #eab959;border-radius:22px;font:bold 15px system-ui;white-space:nowrap;pointer-events:none;z-index:8}.relic{background:#112e29;padding:11px;margin:6px;border-radius:10px}.relic small{display:block;margin-top:6px}.relic.won,.clue{color:#ffe495}</style>
 <div id=mini onclick="openMap()"></div><aside><b>DESA CISALAK</b><span id=time></span><small id=dateID onclick="kalender()"></small><div id=stats></div><small id=weather></small><div id=quest onclick="journal()"></div><div id=notebook onclick="showLife()"></div><div id=rush></div></aside><div id=flash></div><i></i><div id=gauge hidden></div><div id=tip></div><span id=msg hidden></span>
-<div id=talkline></div><dialog><h2></h2><div id=goal></div><div id=info></div><main></main><button onclick="closeMenu()">Kembali</button></dialog><span id=save></span>
+<span hidden id=bambooHUD></span><div id=talkline></div><dialog><h2></h2><div id=goal></div><div id=info></div><main></main><button onclick="closeMenu()">Kembali</button></dialog><span id=save></span>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -270,7 +270,7 @@ else if(v.stage===8&&v.invites?.[w]&&v.festival===s.day&&s.h>=17)line='Makasih u
 else if(biodata.has(w)){persist();return ngobrol(n,old)}
 else if(v.friends[w]>=3)line+=' Senang banget kamu sering mampir.'
 persist()
-showPanel(w,'<small>'+n.at.label+' · '+'♥'.repeat(v.friends[w])+'　·　Hari '+s.day+'</small><p class=quote>“'+line+'”</p>','<small>'+goals[v.stage][1]+'</small>')}
+showPanel(w,clue(w)+'<small>'+n.at.label+' · '+'♥'.repeat(v.friends[w])+'　·　Hari '+s.day+'</small><p class=quote>“'+line+'”</p>','<small>'+goals[v.stage][1]+'</small>')}
 const monthID='Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' '),weekID='Minggu Senin Selasa Rabu Kamis Jumat Sabtu'.split(' ')
 let calendarCache
 function tanggal(day=s.day){
@@ -308,7 +308,7 @@ box(dx*r,h*.49,dz*r,.025,h,.025,green,false,g)
 box(dx*r,h,dz*r,i===4||i===5?.077:.154,i===5?.35:.15,.14,bud,false,g,leaf)
 }}
 wild.push({g,i,u,v})}
-;[[0,-18,45],[1,7,45],[2,-10,33],[3,-19,31],[4,4,28],[5,9,34],[6,-13,44],[7,9,41],[4,-19,28],[5,-23,44],[0,53,34],[1,55,38],[2,52,29],[3,40,17],[4,50,22],[5,27,32],[6,-52,40],[7,-38,31],[0,-61,45],[1,63,45],[2,-63,26],[3,-66,20],[4,-72,19],[5,-62,19],[6,12,53],[7,5,57],[1,-6,53],[0,-32,53],[2,-8,58],[3,-20,58],[5,35,52.6],[4,52,60],[6,-56,28],[7,-55,37]].forEach(p=>scatter(...p))
+;[[0,-18,45],[1,7,45],[2,-10,33],[3,-19,31],[4,4,28],[5,9,34],[6,-13,44],[7,9,41],[4,-19,28],[5,-23,44],[0,53,34],[1,55,38],[2,52,29],[3,40,17],[4,50,22],[5,27,32],[6,-54,44],[7,-38,31],[0,-61,45],[1,63,45],[2,-63,26],[3,-66,20],[4,-72,19],[5,-62,19],[6,12,53],[7,5,57],[1,-6,53],[0,-32,53],[2,-8,58],[3,-20,58],[5,35,52.6],[4,52,60],[6,-56,28],[7,-55,37]].forEach(p=>scatter(...p))
 function wildDay(){
 let b=basket()
 wild.forEach(({g,i},j)=>g.visible=inSeason(i)&&b.cut[j]!==s.day)}
@@ -340,7 +340,7 @@ function villageStart(){
 s=loadSlot('desa-roam-1')||fresh()
 third=s.third??true;s.fuel??={motor:100,mobil:100}
 order=oldOrder=s.delivery??null
-x=s.pos?.[0]??-14;z=s.pos?.[1]??32
+x=s.pos?.[0]??-14;z=s.pos?.[1]??32;sprint=traceButterfly=null;if(inTrial(x,z)){x=-50;z=39}
 if(z>21){yaw=look=Math.PI;facing=0}
 farmInit();cabinInit(false);ranchInit();resetCity();newValley();wildDay();refreshRoutes()
 if(!free(x,z)){x=-14;z=32.35;look=yaw=0}
@@ -857,14 +857,14 @@ $('main').innerHTML=atlas(false)+'<div class="places">'+targets().map(([name,a,b
 if(!dlg.open)dlg.showModal()
 }
 
-function phone(app=''){if(app==='Desa')return showLife();if(app==='Kalender')return kalender();if(app==='Musik')return musicPanel();if(app==='Save'){saveScreen();return}if(app==='Ojol'){jobBoard();return}if(app==='Pesan'){journal();return}if(app==='Peta'){openMap();return}
+function phone(app=''){if(app==='Rahasia')return collection();if(app==='Desa')return showLife();if(app==='Kalender')return kalender();if(app==='Musik')return musicPanel();if(app==='Save'){saveScreen();return}if(app==='Ojol'){jobBoard();return}if(app==='Pesan'){journal();return}if(app==='Peta'){openMap();return}
 dlg.className='phone'
 $('#goal').hidden=app!=='Dompet'
 $('h2').innerHTML='<small>'+String(s.h).padStart(2,0)+'.'+String(s.min||0).padStart(2,0)+'　　●●●  5G　▰</small>'+(app||'Rantau OS')
 $('#info').innerHTML=app?'<button onclick="phone()">‹ Beranda</button>':'Hari '+s.day+'　•　'+rp(s.m)
 let apps=['Ojol','Belanja','Kontak','Usaha','Bensin','Peta','Dompet','Tas','Garasi']
 let icons=['🛵','🛒','💌','🍜','⛽','🗺️','💳','🎒','🚘']
-{apps.unshift("Desa","Save","Pesan","Kalender","Musik");icons.unshift("🌾","💾","💬","📆","🎵")}
+{apps.unshift("Rahasia","Desa","Save","Pesan","Kalender","Musik");icons.unshift("🗝️","🌾","💾","💬","📆","🎵")}
 let grid='<div class=apps>'+apps.map((v,i)=>'<button data-app="'+v+'" onclick="phone(this.dataset.app)"><span>'+icons[i]+'</span>'+v+'</button>').join('')+'</div>'
 let data={
 
@@ -925,6 +925,7 @@ dlg.showModal()}
 function near(){let dist=o=>Math.hypot(x-o.position.x,z-o.position.z);selected=s.car&&dist(car)<dist(bike)?car:bike;return dist(selected)<2.6}
 onkeydown=e=>{
 let k=e.code
+if(sprint&&!dlg.open){if(k==='KeyX'&&!e.repeat){stopBamboo('Ujian dihentikan.');return}if(!/^(Key[WASD]|Arrow.*|Shift.*|Space|Escape)$/.test(k))return}
 if(dlg.open&&e.target?.id==='houseTitle'){if(k==='Enter'){e.preventDefault();saveTitle()}return}
 if(k==="Space"&&dlg.open&&dlg.className==="chapter fishing"){e.preventDefault();if(!e.repeat)reelFish();return}
 if(prologueAt!==null&&k!=='Escape'){return}
@@ -957,7 +958,7 @@ if(k==='Space'&&!height&&!ride)vy=5
 if(k==='KeyE'&&place>=0&&(!ride||place===7))menu(place)
 if(k==='KeyF'&&(ride||near())){motionX=motionZ=0;ride=!ride;if(ride){x=selected.position.x;z=selected.position.z}else{selected.position.set(x,0,z);selected.rotation.y=facing-Math.PI}selected.visible=!ride}
 }
-function free(a,b,route=false){
+function free(a,b,route=false){if(terrainStop(a,b,route))return false;
 if(s.desa?.lower&&cavern(x,z)&&!cavern(a,b)&&!route)return false
 if(projectWall(a,b))return false
 return (route||!vanCollision(a,b))&&!(s.cabin?.open===false&&Math.abs(a+14)<1.28&&Math.abs(b-28.67)<.32)&&!(ride&&inCabin(a,b))&&!trailBlocked(a,b)&&a<94&&a>-84&&b<66&&b>(ride?-.9:-14)&&!walls.some(([l,r,t,u])=>a>l-.32&&a<r+.32&&b>t-.32&&b<u+.32)}
@@ -1294,7 +1295,7 @@ if(i<3){
 let v=s.farm.land[i]
 if(!v){showPanel('Petak '+(i+1),'Pilih benih, lalu tekan E lagi untuk menyiram. Waktu tumbuh berjalan saat lu berkeliling.',crops.map(([name,cost,delay,price],id)=>btn(name+' · '+rp(cost),delay+' dtk · harga jual '+rp(price),'plantPlot('+i+','+id+')',s.m<cost)).join(''));return}
 if(!v.water){v.water=true;v.ready=s.farm.time+crops[v.id][2];farmSave('Tanah udah basah. Sambil nunggu, coba mancing!')}
-else if(v.ready<=s.farm.time){s.farm.stock[v.id]++;s.farm.land[i]=null;farmSave(crops[v.id][0]+' masuk keranjang! Jual di pasar.');if(s.valley.stage===1)advanceValley('Nara','Di buku Kakek ada gambar kristal biru. Cari batu itu di balik air terjun di ujung sungai. Tekan E di dekat kristal.')}
+else if(v.ready<=s.farm.time){s.farm.stock[v.id]+=v.id===0&&hasRelic(3)?2:1;s.farm.land[i]=null;farmSave(crops[v.id][0]+(v.id===0&&hasRelic(3)?' ×2':'')+' masuk keranjang! Jual di pasar.');if(s.valley.stage===1)advanceValley('Nara','Di buku Kakek ada gambar kristal biru. Cari batu itu di balik air terjun di ujung sungai. Tekan E di dekat kristal.')}
 else alertCity(farmHint(i))
 }else if(i===3)market()
 else if(i===4)castLine()
@@ -1310,11 +1311,12 @@ basket().stock.fill(0);if(s.cabin.bench&&cash)cash+=5;s.m+=cash;s.ranch.goods.fi
 let fishing=null
 function castLine(lakeTrip=false){
 fishing={lakeTrip,start:performance.now(),zone:28+Math.random()*43}
-showPanel(lakeTrip?'Danau Lazuardi':'Sungai Cibening','Tarik kail saat pelampung putih masuk area hijau.', '<div id="river"><div style="left:'+fishing.zone+'%"></div><span id="float"></span></div>'+btn('Tarik kail!','Klik atau tekan Spasi','reelFish()'),'chapter fishing')}
-function floatX(){return 50+47*Math.sin((performance.now()-fishing.start)*.0033)}
+showPanel(lakeTrip?'Danau Lazuardi':'Sungai Cibening','Tarik kail saat pelampung putih masuk area hijau.', '<div id="river"><div style="left:'+(fishing.zone-(hasRelic(2)?6:0))+'%;width:'+(hasRelic(2)?32:20)+'%"></div><span id="float"></span></div>'+btn('Tarik kail!','Klik atau tekan Spasi','reelFish()'),'chapter fishing')}
+function floatX(){return 50+47*Math.sin((performance.now()-fishing.start)*(hasRelic(2)?.00245:.0033))}
 function reelFish(){
 if(!fishing||dlg.className!=='chapter fishing'||!dlg.open)return
-let hit=Math.abs(floatX()-fishing.zone-10)<10
+let hit=Math.abs(floatX()-fishing.zone-10)<(hasRelic(2)?16:10)
+if(fishing.lakeTrip&&s.h>=16&&s.h<19&&!hasRelic(2)){let r=relicState();r.streak=hit?(r.day===s.day?r.streak:0)+1:0;r.day=s.day;if(r.streak===3)earn(2)}
 let found=hit&&fishing.lakeTrip
 if(found&&villageLife().quest===6&&s.h>=17&&s.h<19&&s.valley.stage!==3){fishing=null;readLetter(6);return}
 if(hit)s.farm.stock[3]++;if(found)s.valley.catch++
@@ -1952,13 +1954,13 @@ let l=box(-22+i*1.54,3.52+Math.sin(i*.72)*.35,31.96,.64,.86,.64,white,false,fest
 l.material=new T.MeshBasicMaterial({color:[0xffb338,0xff7456,0xffde83][i%3]})}
 function regionAction(){
 if(ride)return null
-let actHere=lifeAction();if(actHere)return actHere
+let secret=trialAction();if(secret)return secret;let actHere=lifeAction();if(actHere)return actHere
 let v=s.valley
 if(cavern(x,z)){
 let i=rockNodes.findIndex((n,i)=>Math.hypot(n.position.x-x,n.position.z-z)<2.25&&v.mined[mineKey(i)]!==s.day)
 if(i>=0)return ['Tambang kristal · −5 energi',()=>{
 if(s.e<5){alertCity('Energi kurang. Makan dulu atau istirahat.');return}
-s.e-=5;v.mined[mineKey(i)]=s.day;v.rock+=1+villageLife().lower;farmSave('Kristal +'+(1+villageLife().lower)+' · Batu tumbuh lagi besok.')
+s.e-=5;v.mined[mineKey(i)]=s.day;let amount=1+villageLife().lower+(hasRelic(7)&&Math.random()<1/3?1:0);v.rock+=amount;farmSave('Kristal +'+amount+' · Batu tumbuh lagi besok.')
 if(v.stage===2)advanceValley('Pak Wiryo','Ini pecahan bantalan kincir. Cari sisa geriginya di danau sebelah timur. Intan pernah lihat kilauan di sana.')}]}
 if(onJetty(x,z)){
 if(v.stage===5)return ['Pasang roda air',()=>{advanceValley('Nara','Airnya kembali! Ajak tiga warga berbeda ke pesta panen.');alertCity('Kincir berputar! Tekan T di dekat tiga warga.',7)}]
@@ -1993,7 +1995,7 @@ panen:['Pasar Pagi',20,30],teh:['Kedai Senja',26,-8],ikan:['Dermaga danau',62,34
 timur:['Pasar Pagi',12,30],parkir:['Garasi',34,-1],kios2:['Pasar Pagi',22,29],kandang2:['Kandang',-31,34],
 kos2:['Kos 07',-15,-7],rumah2:['Teras rumah keluarga',-24,-1],jajan:['Warung Bu Sari',-6,-1],bensin:['SPBU',-42,1],
 buku:['Toko buku kota',63,4],hotel:['Hotel Arunika',79,5],desa:['Papan desa',2,24],balai:['Pelataran kota',70,11],
-barat2:['Jalur curug',-59,37],telur:['Pasar Pagi',17,29],bunga:['Taman',43,9],pintu:['Koperasi',16,-1]
+barat2:['Jalur curug',-59,32],telur:['Pasar Pagi',17,29],bunga:['Taman',43,9],pintu:['Koperasi',16,-1]
 }
 const dayPlans={
 'Nara':'7 teras 9 padi 12 pasar 15 danau 17 teras',
@@ -2078,7 +2080,7 @@ if(i===7)body+=call('Jual satu ikan','Rp35.000',7,!stock[3])
 if(i===3)body+=call('Beli 3 pakan','Rp10.000',8,s.m<10)
 if(i===5)body+=call('Beli pupuk','Rp10.000 · percepat panen 4 detik',9,s.m<10||!s.farm.land.some(t=>t&&t.ready>s.farm.time))
 if(i===6&&!s.cabin.bench)body+=call('Upgrade peti dagang','Rp50.000 · +Rp5.000 tiap jual panen di pasar',10,s.m<50)
-showPanel(w,'<small>'+bio(w)+n.at.label+' · '+'♥'.repeat(level)+' '+['','Kenal','Teman','Teman dekat','Sahabat','Sahabat karib'][level]+'</small><p class=quote>“'+(msg||text)+'”</p>',body,'chapter roster')
+showPanel(w,clue(w)+'<small>'+bio(w)+n.at.label+' · '+'♥'.repeat(level)+' '+['','Kenal','Teman','Teman dekat','Sahabat','Sahabat karib'][level]+'</small><p class=quote>“'+(msg||text)+'”</p>',body,'chapter roster')
 }
 function wargaAction(i,c){
 if(c>=5&&((i===4&&shopOff(1))||(i===5&&shopOff(15))||(i===6&&shopOff(6))))return
@@ -2114,7 +2116,7 @@ let trackName='Raka'
 const townsfolk=neighbors.filter(n=>n.p.parent!==family||n.name==='Rio')
 const citizenByName=new Map(townsfolk.map(n=>[n.name,n]))
 const walkingCache=new Map(),walkCells=new Map()
-function footCell(u,v){
+function footCell(u,v){if(terrainStop(u,v,true))return false;
 let id=(v+20)*200+u+90
 if(!walkCells.has(id)){
 let ok=!projectWall(u,v)&&u>=-82&&u<=92&&v>=-11&&v<=65&&!inCabin(u,v)&&!lakeBlock(u,v)&&!cavern(u,v)&&!walls.some(([l,r,t,b])=>u>l-.31&&u<r+.31&&v>t-.31&&v<b+.31)
@@ -2280,6 +2282,169 @@ gridMemo.clear();walkingCache.clear();walkCells.clear();routeKey=''
 for(let n of townsfolk)for(let b of n.stops)delete b.leave}
 function projectWall(u,v){let a=s.desa?.projects
 return v>11.65&&v<15.72&&((a?.[1]&&Math.abs(u-28)<3.5)||(a?.[2]&&Math.abs(u+20)<3.5))}
+const relics=[
+['Kunci Berkarat','Buka peti di rumah kosong.','Pak Wiryo','Lintasan di barat kandang menyimpan kunci. Ambil tiga segel sebelum menyentuh gerbang akhir.'],
+['Jurnal Kakek','Petunjuk semua benda sekarang terbaca.','Pak Darman','Di rumah kosong ada peti. Baca ukiran di belakang ketiga segel, urut dari pintu masuk.'],
+['Kail Emas','Zona ikan lebih lebar dan gerak pelampung lebih lambat.','Kang Dedi','Pancing tiga ikan berturut-turut di danau, mulai pukul 16 sampai sebelum 19. Lepas satu, hitungan mulai lagi.'],
+['Benih Padi Pelangi','Setiap panen padi menghasilkan satu ikat tambahan.','Bu Ratna','Saat musim hujan, kunjungi ukiran hutan bambu antara pukul 7 dan 10. Bawa satu pegagan.'],
+['Cincin Purnama','Membuka percakapan pribadi dan bonus kedekatan.','Ayu','Pada tanggal 15 setelah jam 18, berdirilah di tengah jembatan dengan satu kristal untuk dipersembahkan.'],
+['Suling Bambu Tua','Panggil kupu-kupu penunjuk tanaman liar terdekat dari koleksi.','Kang Asep','Catat waktu di bawah 14 detik di lintasan barat, tanpa tersentuh batu.'],
+['Batu Mustika','Di lantai 3, susuri dinding utara sebelum prasasti untuk masuk ruang keempat.','Mbah Sastro','Kamis malam setelah jam 18, bawa Jurnal Kakek ke makam leluhur. Baca mantra tiga segel dari belakang.'],
+['Keris Ki Sagara','Saat menambang, peluang 1 dari 3 mendapat kristal ekstra.','Ujang','Setelah satu tahun penuh di Cisalak, temui penjaga di ruang keempat. Kumpulkan tujuh pusaka lainnya.']]
+function relicState(){return s.relic??={owned:0,hints:0,best:0,streak:0,day:0,runes:0}}
+function hasRelic(i){return !!(relicState().owned&(1<<i))}
+function clue(w){
+let i=relics.findIndex(r=>r[2]===w)
+if(i<0||hasRelic(i))return ''
+if(!(relicState().hints&1<<i)){relicState().hints|=1<<i;persist()}
+return '<p class=clue>✦ '+relics[i][3]+'</p>'}
+function earn(i){
+if(hasRelic(i))return
+relicState().owned|=1<<i
+if(i===1)relicState().hints=255
+gain('Pusaka ditemukan · '+relics[i][0])}
+function collection(){
+let r=relicState()
+showPanel('Koleksi Rahasia','<small>'+relics.filter((_,i)=>hasRelic(i)).length+'/8 pusaka · Rekor '+(r.best?(r.best/100).toFixed(2)+' dtk':'—')+'</small>',
+(hasRelic(5)?btn('Tiup suling','Ikuti kupu-kupu emas','callFlutter()'):'')+
+relics.map(([name,desc,w,hint],i)=>'<div class="relic '+(hasRelic(i)?'won':'')+'"><b>'+String(i+1).padStart(2,'0')+'　'+(hasRelic(i)?name:'???')+'</b><small>'+(hasRelic(i)?desc:r.hints&1<<i?hint:'Cari kabar dari '+w)+((i===2&&!hasRelic(2))?' · '+r.streak+'/3':'')+'</small></div>').join('')+
+(r.runes?'<p>Ukiran segel · '+glyphs.map((v,i)=>r.runes&1<<i?v:'?').join(' › ')+'</p>':''),'chapter roster')}
+const glyphs=['Padi','Ombak','Bulan'],sealPoints=[[-57,40.6],[-64.6,37.1],[-69.5,39]]
+let sprint=null,trailClock=0,traceButterfly=null,blocks=[],seals=[],trunks=[],swingers=[],finishGate
+const courseGreen=0x256049,courseGold=0xffc44c
+function inTrial(u,v){return u<-51.7&&u>-71.2&&v>35.45&&v<42.55}
+function trailBuild(){
+let timber=0x82472a
+function log(u,v,z0,z1){
+let mid=(z0+z1)/2
+let pole=box(u,.335,mid,.51,z1-z0,.51,timber,false,world,new T.CylinderGeometry(.5,.5,1,10));pole.rotation.x=Math.PI/2
+for(let b of [-1,1])box(u+.01,.35,mid+b*(z1-z0)*.41,.56,.14,.56,courseGold,false,world,new T.CylinderGeometry(.5,.5,1,8)).rotation.x=Math.PI/2
+trunks.push([u,z0,z1])}
+box(-61.5,.002,39,20,.078,7.1,0xad7a46)
+for(let j=0;j<38;j++)box(-52-(j*.49),.046,39+Math.sin(j*1.13)*2.62,.28,.02,.14,0xd7a662,false,world,leaf)
+for(let a of [-1,1]){
+let v=39+a*3.55
+for(let u=-71;u<=-51;u+=2){
+box(u,.56,v,.149,1.23,.14,0x547333)
+box(u,1.14,v,.23,.12,.22,courseGold)
+if(u%4===-3){
+let h=2.1+Math.sin(u*4)*.7
+for(let j=0;j<3;j++)box(u+.34*j,.22,v+a*.59,.68,.3+.19*j,.65,0x687262,false,world,leaf)
+box(u,h/2,v+a*.89,.139,h,.15,0x537c31)
+for(let j=0;j<4;j++)box(u+.22*Math.cos(j),h-j*.23,v+a*.89,.96,.18,.34,0x69933c,false,world,leaf).rotation.z=Math.sin(j)*.61}}
+for(let y of [.34,.87])box(-61.3,y,v,20,.104,.11,0x99a651)
+for(let u of [-51.7,-71.1]){box(u,1.75,39+a*2.94,.23,3.58,.24,timber);box(u,3.59,39+a*2.94,.41,.34,.41,courseGold,false,world,leaf)}
+}
+for(let u of [-51.7,-71.1]){
+box(u,3.15,39,.36,.71,6.5,courseGreen)
+for(let a of [-1,1]){sign(u+a*.203,3.15,39,u===-51.7?'UJIAN BAMBU':'GERBANG AKHIR',4.39);world.children.at(-1).rotation.y=a*Math.PI/2}}
+sign(-60,1.92,35.1,'UJIAN BAMBU   ›',4.5);world.children.at(-1).rotation.y=Math.PI
+for(let u of [-61.65,-58.35])box(u,.98,35.2,.14,1.99,.14,timber)
+for(let [u,lo,hi] of [[-59,35.45,39.29],[-66.36,38.65,42.55]]){
+blocks.push([u,lo,hi])
+for(let v=lo;v<=hi;v+=.266)box(u,.825,v,.21,1.62+.18*Math.sin(v*3),.234,0x548545)
+for(let h of [.45,1.26])box(u,h,(lo+hi)/2,.275,.13,hi-lo+.17,0xe8be59)}
+log(-54.9,0,35.5,42.5);log(-68,0,35.5,42.5)
+for(let u of [-61,-63]){
+let o=box(u,.74,39,1.48,1.45,1.43,0x53606a,false,world,leaf)
+let g=new T.Group();world.add(g);g.add(o);swingers.push(o)
+for(let j=0;j<8;j++)box(u,.056,35.86+j*.88,.24,.019,.4,0xec793e)}
+sealPoints.forEach(([u,v],i)=>{
+let g=new T.Group();world.add(g);g.position.set(u,1.16,v)
+let loop=new T.Mesh(new T.TorusGeometry(.5,.066,7,28),new T.MeshBasicMaterial({color:courseGold}))
+loop.rotation.y=Math.PI/2;g.add(loop)
+art(g,0,0,0,.3,.52,.3,[0xffce42,0x63ede2,0xead6ff][i],leaf)
+artSign(g,.09,.86,0,(i+1)+' · '+glyphs[i],1.85);g.children.at(-1).rotation.y=Math.PI/2
+seals.push(g)})
+finishGate=new T.Group();world.add(finishGate)
+for(let a of [-1,1])art(finishGate,-71.1,1.08,39+1.39*a,.22,2.16,2.73,0x834129)
+art(finishGate,-70.95,1.1,39,.24,.46,5.83,courseGold)
+}
+function terrainStop(u,v,route){
+if(inTrial(u,v)&&(ride||route))return true
+if(u<-51.1&&u>-71.4&&Math.abs(Math.abs(v-39)-3.55)<.31)return true
+if(Math.abs(u+71.1)<.35&&Math.abs(v-39)<3.56&&(!sprint||sprint.count<3))return true
+if(!inTrial(u,v))return false
+return blocks.some(([a,b,c])=>Math.abs(u-a)<.45&&v>b-.35&&v<c+.35)||trunks.some(([a,b,c])=>Math.abs(u-a)<.37&&v>b&&v<c&&height<.55)}
+function runMenu(msg=''){
+let r=relicState()
+showPanel('Ujian Bambu', '<small>TEPI CURUG BARAT　·　'+(r.best?'Rekor '+(r.best/100).toFixed(2)+' dtk':'Belum ada rekor')+'</small><p class=quote>'+(msg||'“Tiga segel, satu kunci. Ingat urutan ukirannya.” — Pak Wiryo')+'</p><p>Lompati dua batang kayu. Susuri celah pagar dan hindari batu. Sentuh segel 1 → 2 → 3, lalu lewati gerbang akhir.</p>',
+btn('Mulai · 3 nyawa','WASD · Spasi lompat · Shift lari · X batal','startBamboo()')+btn('Lihat koleksi','Petunjuk dari warga','collection()'),'chapter roster')}
+function startBamboo(){
+if(ride||s.race||s.run)return infoPage('Ujian Bambu','Turun dari kendaraan dan selesaikan tugas kurir atau balap dulu.')
+closeMenu();sprint={count:0,hp:3,t:0,grace:0,day:s.day};resetStep()
+}
+function resetStep(){
+let loc=sealPoints[sprint.count-1]||[-52.1,39];x=loc[0];z=loc[1];height=vy=motionX=motionZ=0
+yaw=look=Math.PI/2;facing=-Math.PI/2;pitch=tilt=-.19;third=true}
+function stopBamboo(msg,win=false){
+let r=relicState(),a=sprint
+sprint=null;motionX=motionZ=height=vy=0;keys={}
+if(!win){x=-50.28;z=39;persist();return runMenu(msg)}
+let time=Math.ceil(a.t*100),bonus=!hasRelic(0),flute=!hasRelic(5)&&a.hp===3&&time<1400
+r.best=Math.min(r.best||time,time)
+if(bonus)earn(0)
+if(flute)earn(5)
+x=-72.18;z=39
+persist()
+infoPage('Gerbang terbuka',(time/100).toFixed(2)+' detik · '+a.hp+'/3 nyawa<br>'+(bonus?'Kunci Berkarat jatuh dari palang kayu. ':'')+(flute?'Kamu menemukan Suling Bambu Tua! ':'')+'Ukiran segel tersimpan di koleksi.',btn('Lihat koleksi','','collection()')+btn('Coba lagi','Kejar rekor tanpa terkena batu','startBamboo()'))}
+function trialAction(){
+if(sprint)return ['Ujian Bambu · X batal',()=>{}]
+if((Math.hypot(x+51.7,z-39)<3.6||Math.hypot(x+60,z-35)<2.5||inTrial(x,z)))return ['Ujian Bambu · mulai',()=>runMenu()]
+let l=villageLife(),t=tanggal().t,r=relicState()
+if(Math.hypot(x+67,z-24)<2.8&&l.quest!==3&&!hasRelic(1))return ['Periksa gembok peti',()=>hasRelic(0)?lockRiddle(1,[]):infoPage('Gembok tua','Ada cap bambu di lubang kunci. Coba tanya Pak Wiryo.')]
+if(Math.hypot(x+56,z-24)<3&&l.quest!==2&&!hasRelic(3)&&tanggal().wet&&s.h>=7&&s.h<10)return ['Persembahkan pegagan',()=>{
+if(!basket().stock[0])return alertCity('Bawa 1 pegagan.')
+basket().stock[0]--;earn(3)}]
+if(t.getUTCDate()===15&&s.h>=18&&Math.hypot(x,z-49)<1.8&&!hasRelic(4))return ['Persembahkan satu kristal',()=>{
+if(s.valley.rock<=(s.valley.stage===3||s.valley.stage===4?1:0))return alertCity('Perlu kristal cadangan.')
+s.valley.rock--;earn(4)}]
+if(hasRelic(1)&&!hasRelic(6)&&l.quest!==4&&Math.hypot(x+72,z-33)<2.8&&t.getUTCDay()===4&&s.h>=18)return ['Baca mantra terbalik',()=>lockRiddle(6,[])]
+if(cavern(x,z)&&l.lower===2&&hasRelic(6)&&z<48.55&&Math.abs(x)>80&&Math.abs(x)<81.65)return ['Masuk ruang Mustika',()=>{l.lower=3;gain('Ruang Mustika');x=Math.sign(x)*78;z=49}]
+if(cavern(x,z)&&l.lower===3&&Math.abs(x)>81.67&&Math.abs(z-49)<1.35)return ['Penjaga ruang Mustika',()=>{if((r.owned&127)!==127||s.day<366)return infoPage('Penjaga','Bawa tujuh pusaka dan kembali setelah satu tahun penuh.');if(!hasRelic(7))earn(7);collection()}]}
+function lockRiddle(id,list){
+let order=id===1?[0,1,2]:[2,1,0]
+if(list.length===3){
+if(list.every((v,j)=>order[j]===v)){earn(id);return collection()}
+return infoPage('Kuncinya macet','Urutan salah. Lihat catatan segel di koleksi.',btn('Ulangi','','lockRiddle('+id+',[])'))}
+showPanel(id===1?'Peti tiga ukiran':'Mantra terbalik','<p>'+(list.map(n=>glyphs[n]).join(' · ')||'Tekan tiga lambang sesuai petunjuk.')+'</p>',[1,2,0].map(i=>btn(glyphs[i],'','lockRiddle('+id+',['+list.concat(i).join(',')+'])')).join(''))}
+function callFlutter(){
+if(!hasRelic(5))return
+let target=wild.filter(o=>o.g.visible).sort((a,b)=>Math.hypot(a.u-x,a.v-z)-Math.hypot(b.u-x,b.v-z))[0]
+closeMenu()
+if(!target)return alertCity('Semua tanaman sudah dipetik.')
+traceButterfly=target;alertCity('Ikuti kupu-kupu emas.')}
+function trailFrame(dt){
+let a=sprint
+if(a&&a.day!==s.day){a=sprint=null}
+if(!dlg.open&&!document.hidden){trailClock+=dt;if(a){a.t+=dt;a.grace-=dt}}
+let time=a?a.t:trailClock
+swingers.forEach((o,i)=>{o.position.z=39+2.87*Math.sin(time*(i?2.23:1.72)+i*1.8);o.rotation.x=o.position.z*1.46})
+seals.forEach((o,i)=>{o.visible=!a||i>=a.count;o.position.y=1.07+.12*Math.sin(time*2+i);o.scale.setScalar(!a||i===a.count?1:.66)})
+finishGate.visible=!a||a.count<3
+let hud=$('#bambooHUD');hud.hidden=!a
+if(traceButterfly){
+let o=floaters[0],u=traceButterfly.u-x,v=traceButterfly.v-z,d=Math.max(1,Math.hypot(u,v)/2.4)
+o.visible=true;o.position.set(x+u/d,1.38+.21*Math.sin(time*4),z+v/d);o.scale.setScalar(2.1)
+if(!traceButterfly.g.visible){traceButterfly=null;o.scale.setScalar(1)}}
+if(!a||dlg.open)return
+if(a.t>=24||x> -50.8||Math.abs(z-39)>3.58)return stopBamboo(a.t>=24?'Waktu habis. Segel yang sudah terbaca tetap tercatat.':'Kamu keluar lintasan.')
+if(a.grace<=0&&swingers.some(o=>Math.hypot(o.position.x-x,o.position.z-z)<1.02)){
+if(--a.hp===0)return stopBamboo('Tiga kali kena batu. Amati celah sebelum menyeberang.')
+a.grace=1.25;resetStep();alertCity('Kena batu! Kembali ke segel terakhir.',1)}
+if(a.count<3){
+let [u,v]=sealPoints[a.count]
+if(Math.hypot(u-x,v-z)<1.13){relicState().runes|=1<<a.count;alertCity('Segel '+(++a.count)+' · '+glyphs[a.count-1],1.2);persist()}}
+if(x<-71.05&&a.count===3)return stopBamboo('',true)
+let [u,v]=sealPoints[a.count]||[-71.1,39]
+let direction=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round((Math.atan2(u-x,z-v)+yaw)*4/Math.PI)%8+8)%8]
+hud.textContent='♥'.repeat(a.hp)+'　'+(24-a.t).toFixed(1)+' dtk　'+direction+' '+(a.count<3?'Segel '+(a.count+1):'Gerbang')+' · '+Math.ceil(Math.hypot(x-u,z-v))+' m'}
+function moonTalk(i){
+let l=villageLife(),b=l.dates[i],w=warga[i][0]
+if(b.moon===s.day||!hasRelic(4))return
+b.moon=s.day;s.valley.friends[w]=Math.min(5,(s.valley.friends[w]||0)+1)
+gain('Obrolan purnama · '+w)
+infoPage(w,['Dulu aku suka menghitung kunang-kunang di sawah. Besok temani aku, ya?','Aku pernah menyimpan bunga kecil di buku sampai kering. Warnanya persis batu cincinmu.','Waktu kecil aku kira bulan di danau bisa diambil pakai gayung. Jangan bilang siapa-siapa, ya.','Kalau jalanan sudah sepi, aku suka berhenti di jembatan. Malam ini rasanya lebih hangat.'][datesID.indexOf(i)])}
 function villageLife(){
 return s.desa??={projects:[0,0,0,0],quest:0,dates:{},pair:s.love||s.married?10:0,lower:0,gems:{},festival:0,visit:0,news:0}}
 function partner(){return warga[villageLife().pair-1]?.[0]||''}
@@ -2294,7 +2459,7 @@ if(f>=0)items+=btn(feasts[f][2],l.festival===s.day?'Selesai':'09.00–21.00 · p
 items+=btn('Surat Kakek · '+q+'/7',storyNotes[q],k?signed(k):'showLife()',!k)
 items+=btn('Tamu pagi · '+visit,l.visit===s.day?'Sudah bertemu':s.h>=10?'Sudah pulang':'08.00–10.00 · teras rumahmu',signed(18))
 items+=btn('Hubungan',partner()?(partner()+' · '+(s.married?'Menikah':s.love===3?'Pacaran':'Pendekatan')):'Temui Ayu, Nabila, Fajar atau Kang Asep','relations()')
-items+=btn('Kalender desa','Festival dan ulang tahun','kalender()')
+items+=btn('Koleksi rahasia','Ujian Bambu · barat kandang','collection()');items+=btn('Kalender desa','Festival dan ulang tahun','kalender()')
 showPanel('Buku Desa','<small>'+tanggal().label+' · '+tanggal().season+'</small><p class=quote>'+(msg||headline())+'</p>',items,'chapter roster')}
 function headline(){
 let l=villageLife()
@@ -2344,6 +2509,7 @@ if(!l.peace&&(i===3||i===4))rows+=btn('Bantu selesaikan utang','Usulkan bayar de
 if(!datesID.includes(i))return rows
 let b=l.dates[i]??={},can=(s.valley.friends[w]||0),same=l.pair===i+1
 if(s.married&&!same)return rows
+if(hasRelic(4)&&b.moon!==s.day)rows+=btn('Cerita purnama','Obrolan pribadi','moonTalk('+i+')')
 if(same&&l.spats)return rows+btn('Ajak bicara baik-baik','Dengarkan dulu dan minta maaf','dateAct('+i+',3)')
 let id=s.farm.stock.findIndex(n=>n>0)
 rows+=btn('Beri hadiah',id<0?'Perlu hasil panen atau ikan':b.gift===s.day?'Sudah hari ini':'1 '+(crops[id]?.[0]||'ikan')+' · +1 hati','dateAct('+i+',0)',id<0||b.gift===s.day)
@@ -2436,8 +2602,8 @@ let l=villageLife()
 if(!cavern(x,z))l.lower=0
 for(let i=0;i<rockNodes.length;i++){
 let o=rockNodes[i];o.visible=s.valley.mined[mineKey(i)]!==s.day
-o.position.x=Math.sign(o.position.x)*([79,81,79,82,82][i%5]-(i%5===1?.7*l.lower:0));o.position.z=[46,49,52,45.6,52.6][i%5]+(i%5===1?l.lower:0);o.children[3].material.color.set([0x90f8ff,0xe6a1ff,0xffcd57][l.lower])}
-caveLamp.color.set([0x6dcfff,0xcf94ff,0xffbc65][l.lower])}
+o.position.x=Math.sign(o.position.x)*([79,81,79,82,82][i%5]-(i%5===1?.7*l.lower:0));o.position.z=[46,49,52,45.6,52.6][i%5]+(i%5===1?l.lower:0);o.children[3].material.color.set([0x90f8ff,0xe6a1ff,0xffcd57,0x64ffab][l.lower])}
+caveLamp.color.set([0x6dcfff,0xcf94ff,0xffbc65,0x39db91][l.lower])}
 function festivalText(m,y){return feasts.filter(f=>f[0]===m).map(f=>'<p>★ '+f[1]+' '+monthID[m]+' · '+f[2]+'<br><small>Panggung desa · 09.00–21.00</small></p>').join('')}
 const artGroups=Array.from({length:5},()=>new T.Group()),floaters=[],markers=[]
 for(let g of artGroups)world.add(g)
@@ -2704,7 +2870,8 @@ if(typeof o==='number')check(Number.isFinite(o)&&Math.abs(o)<1e12)
 if(typeof o==='string')check(o.length<=2048&&(path==='.n'||path==='.cabin.name'||path.startsWith('.valley.letters.'))&&!/[<>]/.test(path==='.cabin.name'||path==='.n'?'':o))
 if(o&&typeof o==='object')for(let [k,value] of Object.entries(o)){check(!/[<>&"']/.test(k)&&!['__proto__','prototype','constructor'].includes(k));scan(value,path+'.'+k)}}
 scan(v)
-if(v.desa){let d=v.desa;check(Array.isArray(d.projects)&&d.projects.length===4&&d.projects.every(n=>num(n,0,1))&&num(d.quest,0,7)&&num(d.lower,0,2)&&[0,3,10,11,12].includes(d.pair)&&d.dates&&typeof d.dates==='object'&&Object.values(d.dates).every(m=>m&&typeof m==='object'&&Object.values(m).every(x=>num(x))))}
+if(v.relic)check(num(v.relic.owned,0,255)&&num(v.relic.hints,0,255)&&num(v.relic.best)&&num(v.relic.streak,0,3)&&num(v.relic.day)&&num(v.relic.runes,0,7))
+if(v.desa){let d=v.desa;check(Array.isArray(d.projects)&&d.projects.length===4&&d.projects.every(n=>num(n,0,1))&&num(d.quest,0,7)&&num(d.lower,0,3)&&[0,3,10,11,12].includes(d.pair)&&d.dates&&typeof d.dates==='object'&&Object.values(d.dates).every(m=>m&&typeof m==='object'&&Object.values(m).every(x=>num(x))))}
 if(v.wild)check(Array.isArray(v.wild.stock)&&v.wild.stock.length===herbs.length&&v.wild.stock.every(n=>num(n))&&v.wild.cut&&typeof v.wild.cut==="object"&&Object.values(v.wild.cut).every(n=>num(n)))
 check(num(v.day,1)&&num(v.h,7,23)&&num(v.min,0,59)&&num(v.m,-1e9)&&num(v.k)&&num(v.f,0,100)&&num(v.e,0,100)&&num(v.love||0,0,3))
 check(Array.isArray(v.pos)&&v.pos.length===2&&v.pos.every(Number.isFinite))
@@ -2813,7 +2980,7 @@ if(!ride&&Math.abs(x)>69&&Math.abs(x)<73.61&&Math.abs(z-49)<1.65)hint='Terobos a
 if(visitTime()&&Math.hypot(x+13,z-30)<3.5&&!ride&&!inCabin(x,z))hint='T · Sambut '+visitor();else if(pal)hint+=(hint?'　':'')+'T · '+pal.name
 if($('#tip').textContent!==hint)$('#tip').textContent=hint
 
-driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);if(wildGroup.userData.day!==s.day){wildDay();wildGroup.userData.day=s.day}waterTick(citySeconds);riceWind.value=citySeconds*1.85;lifeFrame(now);shot(now);cam.updateMatrixWorld();clearLabels();renderer.render(world,cam);requestAnimationFrame(loop)}
+driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);if(wildGroup.userData.day!==s.day){wildDay();wildGroup.userData.day=s.day}waterTick(citySeconds);riceWind.value=citySeconds*1.85;lifeFrame(now);trailFrame(dt);shot(now);cam.updateMatrixWorld();clearLabels();renderer.render(world,cam);requestAnimationFrame(loop)}
 dlg.oncancel=e=>{if(menuLock)e.preventDefault();else prologueAt=null}
-finishPerson(hero);villageArt();batchTown();naturalLight();villageStart();requestAnimationFrame(loop)
+finishPerson(hero);villageArt();trailBuild();batchTown();naturalLight();villageStart();requestAnimationFrame(loop)
 </script>
