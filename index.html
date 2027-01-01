@@ -1219,7 +1219,35 @@ for(let j of [-1,1])for(let i=0;i<9;i++){
 let u=71+4.97*Math.cos(i*.37),v=49+j*4.98*Math.sin(i*.37)
 if(Math.abs(v-49)>3.12)box(a*u,.18,v,1.45,1.04+.51*Math.cos(i*4),1.36,i%2?0x55695d:0x83927c,false,world,leaf)}
 }
-function waterTick(t){
+const tamanAir=new T.Group(),jetCount=8,beads=38
+world.add(tamanAir);tamanAir.position.set(46,0,6)
+const spray=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,depthWrite:false}),jetCount*(beads+6))
+spray.frustumCulled=false;tamanAir.add(spray)
+const foam=[],dropPose=new T.Object3D()
+for(let i=0;i<jetCount;i++){
+let ring=new T.Mesh(new T.RingGeometry(.91,1,28),new T.MeshBasicMaterial({color:0xcaffff,transparent:true,side:T.DoubleSide,depthWrite:false}))
+ring.rotation.x=-Math.PI/2;foam.push(ring);tamanAir.add(ring)}
+for(let j=0;j<spray.count;j++)spray.setColorAt(j,new T.Color(j%5===0?0xffffff:j%2?0x80eaff:0x47c6ec))
+function fountainFrame(t){
+tamanAir.visible=(x-46)**2+(z-6)**2<65**2
+if(!tamanAir.visible)return
+let index=0
+function bead(a,y,b,r){
+dropPose.position.set(a,y,b);dropPose.scale.setScalar(r);dropPose.updateMatrix();spray.setMatrixAt(index++,dropPose.matrix)}
+for(let i=0;i<jetCount;i++){
+let angle=i*Math.PI/4,c=Math.cos(angle),b=Math.sin(angle),reach=i%2?2.36:1.82
+let lift=(i%2?2.05:3.45)+.28*Math.sin(t*2+i)
+for(let j=0;j<beads;j++){
+let f=(j+(t*31+i*.37)%1)/beads,r=.26+(reach-.26)*f
+bead(c*r,2.17+lift*f-(lift+1.43)*f*f,b*r,.064-.026*f+.009*Math.sin(j*8+i))}
+for(let j=0;j<6;j++){
+let f=(t*2.1+j*.618+i*.23)%1
+bead(c*reach+Math.cos(j*5)*f*.28,.745+f*(1-f)*(.49+j*.12),b*reach+Math.sin(j*5)*f*.28,.042*(1-.58*f))}
+let ring=foam[i],f=(t*1.47+i*.27)%1
+ring.position.set(c*reach,.749,b*reach);ring.scale.setScalar(.08+.36*f);ring.material.opacity=.87*(1-f)}
+spray.instanceMatrix.needsUpdate=true}
+
+function waterTick(t){fountainFrame(t);
 for(let {o,a,d,H,z0,i} of streams){
 let f=(t*(.81+.037*(i%6))+i*.618)%1
 o.position.set(a*(74.92-d*f-.6*f*f),H+.1-(H+.2)*f*f,z0);o.scale.y=.17+1.38*f;o.rotation.z=-a*.18}
@@ -2024,7 +2052,7 @@ box(1.48*Math.cos(a),1.48*Math.sin(a),0,.34,.63,.8,oak,false,wheel).rotation.z=a
 box(62,1.33,37,.24,.24,2.28,ink)
 for(let i=0;i<12;i++)tree(54+rnd()*35,43.8+rnd()*2)
 for(let i=0;i<14;i++){rnd();rnd()}
-box(56,0,20,4,.06,32,0xd2ac78)
+box(56,0,23.875,4,.06,24.25,0xd2ac78)
 box(72,0,8,44,.06,7,0x475564)
 for(let i=0;i<10;i++)box(53+i*4,.056,8,2,.03,.14,cream)
 for(let i=0;i<5;i++){
