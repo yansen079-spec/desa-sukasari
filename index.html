@@ -3001,6 +3001,12 @@ gain(w);infoPage(w,txt);if(c===1&&!l.spats)together(i)}
 const festivalStops=[[2,18],[4,17],[6,17],[8,18],[3,19],[7,19]]
 festivalStops.forEach(([u,v],i)=>placesOfDay['feast'+i]=['Panggung festival',u,v])
 Object.assign(placesOfDay,{guest:['Teras rumahmu',-13,30],shared:['Rumah Bimo & Laras',-16,-7],citylife:['Apartemen Arunika',79,5],chatA:['Pasar Pagi · teras',14,29],chatB:['Pasar Pagi · teras',15,29]})
+
+const eventVisits=festivalStops.map((_,i)=>{
+let start=577+i*7,out=660+i*23,late=883+((i+3)%6)*24,stand='feast'+i
+let lunch=['timur','jajan','pasar','panen','lapak','kios2'][i]
+let walk=['taman','bambu','bangku','halte','pohon','gapura'][i]
+return [{arrive:start,key:stand},{arrive:out,key:lunch},{arrive:out+64,key:stand},{arrive:late,key:walk},{arrive:late+112,key:stand}]})
 function lifeRoute(n,stops){
 let w=n.name,l=villageLife(),f=feast(),k=['Ayu','Bimo','Laras','Kang Dedi','Nabila','Fajar'].indexOf(w)
 if(w==='Bu Ratna'&&s.day%9===4)return [{arrive:420,key:'visitBu Ratna'}]
@@ -3008,7 +3014,7 @@ if(w==='Mas Agus'&&s.day>=15)return [{arrive:420,key:'citylife'},{arrive:540,key
 if(w===visitor())stops=[{arrive:420,key:'gapura'},{arrive:480,key:'guest'},{arrive:600,key:'teras'},...stops.filter(o=>o.arrive>=660)]
 if(w==='Bang Jali'||w==='Mpok Ningsih')stops=[...stops.filter(o=>o.arrive<690),{arrive:720,key:w==='Bang Jali'?'chatA':'chatB'},...stops.filter(o=>o.arrive>=870)]
 if(s.day>=10&&['Bimo','Laras'].includes(w))stops=[...stops.filter(o=>o.arrive<1140),{arrive:1200,key:'shared'}]
-if(f>=0&&k>=0)stops=[...stops.filter(o=>o.arrive<510),{arrive:600,key:'feast'+k},...stops.filter(o=>o.arrive>=1200)]
+if(f>=0&&k>=0)stops=[...stops.filter(o=>o.arrive<510),...eventVisits[k],...stops.filter(o=>o.arrive>=1200)]
 if(w===partner()&&s.married)stops=[...stops.filter(o=>o.arrive<1110),{arrive:1200,key:'rumah'}]
 return stops}
 function readLetter(i){
@@ -3235,6 +3241,29 @@ if(road.length<2)return at
 let u=(time-leave)/(b.arrive-leave)*(road.length-1),j=Math.min(road.length-2,Math.floor(u)),frac=u-j
 let [cx,cz]=road[j],[dx,dz]=road[j+1]
 return {x:cx+(dx-cx)*frac,z:cz+(dz-cz)*frac,angle:Math.atan2(dx-cx,dz-cz),moving:true,label:'Menuju '+placesOfDay[b.key][0],i}}
+
+const fairWalks=[
+[[2,18],[1.7,16.3],[3.1,16.1],[2.6,17.6]],
+[[4,17],[3.9,15.2],[5.3,15.3],[4.5,16.7]],
+[[6,17],[6.7,15.6],[7.6,16.1],[6.3,17.4]],
+[[8,18],[9.7,17.3],[10.3,18.8],[8.5,18.3]],
+[[3,19],[2.3,20.9],[3.8,21.4],[3.9,19.2]],
+[[7,19],[7.8,20.9],[6.4,21.2],[6,19.1]]]
+function festivalWalk(n,at,time){
+if(at.moving||at.label!=='Panggung festival')return
+let plan=agenda(n),stop=plan[at.i],next=plan[at.i+1],k=Number(stop.key.slice(5)),path=fairWalks[k]
+let t=time-stop.arrive,left=next?departure(n,stop,next)-time:999
+if(!path||t<0||left<=0)return
+let period=3.8+(k*7%5)*.69,ph=t/period+k*.37,j=Math.floor(ph)%4
+let [a,b]=path[j],[c,d]=path[(j+1)%4]
+let f=easeHill((ph%1)/.52),blend=easeHill(Math.min(t,left)/3.2)
+let px=a+(c-a)*f,pz=b+(d-b)*f
+let dx=(c-a),dz=(d-b)
+if(left<3.2){dx=at.x-px;dz=at.z-pz}
+else if(t<3.2){dx=px-at.x;dz=pz-at.z}
+at.x+=(px-at.x)*blend;at.z+=(pz-at.z)*blend
+at.fair=true;at.moving=f<1||blend<1
+at.angle=at.moving?Math.atan2(dx,dz):Math.atan2(5-at.x,18.6-at.z)+.22*Math.sin(time*1.1+k)}
 function browseMarket(n,at,time){
 if(at.moving||at.label!=='Pasar Pagi')return
 let stops=agenda(n),stop=stops[at.i],next=stops[at.i+1],left=next?departure(n,stop,next)-time:99
@@ -3260,21 +3289,32 @@ let w=cam.projectionMatrix.elements[0]*1.93*scale/depth,h=cam.projectionMatrix.e
 if(seen.some(o=>Math.abs(o.x-p.x)<(w+o.w)/2&&Math.abs(o.y-p.y)<(h+o.h)/2))n.label.visible=false
 else seen.push({x:p.x,y:p.y,w,h})}}
 function routineTick(dt){
-let time=minsNow(),occupied=new Set(),buyers=[]
+let time=minsNow(),occupied=new Set(),buyers=[],nearStage=[]
 for(let n of townsfolk){
-let p=n.p,at=positionAt(n,time)
-browseMarket(n,at,time)
+let at=positionAt(n,time)
+festivalWalk(n,at,time);browseMarket(n,at,time);n.at=at
+if(at.x>0&&at.x<12&&at.z>14&&at.z<23&&n.p.visible)nearStage.push(at)}
+for(let j=0;j<3;j++)for(let a of nearStage){
+if(!a.fair)continue
+for(let b of nearStage){
+if(a===b)continue
+let dx=a.x-b.x,dz=a.z-b.z,d=Math.hypot(dx,dz)
+if(d>=1.13)continue
+let offset=(1.13-d)*(b.fair?.55:1),u=a.x+offset*(d?dx/d:1),v=a.z+offset*(d?dz/d:0)
+if(free(u,v,true)&&Math.hypot(u-1,v-19)>.5&&Math.hypot(u-9,v-19)>.5){a.x=u;a.z=v}}}
+for(let n of townsfolk){
+let p=n.p,at=n.at
 if(at.shopping){
 for(let o of buyers){
 let dx=at.x-o.x,dz=at.z-o.z,len=Math.hypot(dx,dz)
 if(len<1.25){at.x+=(len?dx/len:1)*(1.25-len);at.z=Math.max(28.4,at.z+(len?dz/len:0)*(1.25-len))}}
 buyers.push(at)}
-if(!at.moving&&!at.shopping&&at.label!=='Pasar Pagi · teras'&&!houseAt(at.x,at.z)){
+if(!at.moving&&!at.shopping&&!at.fair&&at.label!=='Pasar Pagi · teras'&&!houseAt(at.x,at.z)){
 for(let [a,b] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]]){
 let u=at.x+a,v=at.z+b,key=u+','+v
 if(!occupied.has(key)&&footCell(u,v)){occupied.add(key);at.x=u;at.z=v;break}}}
 n.at=at
-let face=at.moving||at.shopping?at.angle:houseAt(at.x,at.z)?0:n.face
+let face=at.moving||at.shopping||at.fair?at.angle:houseAt(at.x,at.z)?0:n.face
 let dist=Math.hypot(x-at.x,z-at.z)
 if(!at.moving&&at.label==='Pasar Pagi · teras')face=n.name==='Bang Jali'?Math.PI/2:-Math.PI/2
 if(goodsNames.includes(at.label))face=0;if(!at.moving&&dist<3)face=Math.atan2(x-at.x,z-at.z)
@@ -3282,7 +3322,13 @@ p.rotation.y=turn(p.rotation.y,face,13,dt)
 let moving=at.moving&&!dlg.open&&!document.hidden
 if(moving)n.phase+=dt*7*n.pace
 let stride=moving?.75:0
-if(dist<[10,18,32][quality]||!n.lastPose||citySeconds<n.lastPose||citySeconds-n.lastPose>.13){gait(n.bones,n.phase,stride,false,false);n.lastPose=citySeconds}
+if(dist<[10,18,32][quality]||!n.lastPose||citySeconds<n.lastPose||citySeconds-n.lastPose>.13){gait(n.bones,n.phase,stride,false,false);n.lastPose=citySeconds
+if(!moving&&dist<15){
+let beat=time*1.6+n.errand*3.1,hello=at.fair||at.shopping||dist<3
+n.bones.arms[0].rotation.x-=.11+.13*Math.sin(beat)
+n.bones.arms[1].rotation.x-=hello?.18+1.45*Math.pow(Math.max(0,Math.sin(beat*.52)),4):.08+.11*Math.cos(beat)
+n.bones.arms[1].rotation.z+=hello?.19+.13*Math.sin(beat*3):0}}
+
 p.position.set(at.x,relief(at.x,at.z)+deck(at.x,at.z)+.055+(moving?.046*Math.abs(Math.sin(n.phase)):.009*Math.sin(citySeconds*2+n.phase)),at.z)
 n.label.visible=dist<14&&houseAt(x,z)===houseAt(at.x,at.z)
 n.label.material.opacity=Math.min(1,Math.max(0,(14-dist)/4))
