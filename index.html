@@ -44,7 +44,7 @@ select{padding:9px;border-radius:8px}button:disabled{opacity:.35}
 #flash:empty{display:none}@media(max-width:1140px){#flash{top:auto;bottom:167px;max-width:76vw}}
 #river{height:34px;background:#287992;position:relative;border-radius:8px;overflow:hidden;margin:18px 0}#river div{position:absolute;width:20%;height:100%;background:#68cd6c}#float{position:absolute;width:7px;background:white;height:100%}.mode{background:linear-gradient(145deg,#244d3d,#142d29)}.mode h2{color:#ffdb87;font-family:Georgia,serif;font-size:36px}.mode::backdrop{background:#0c2b2152}.atlas svg{max-height:48vh}aside,footer,#mini{background:#173b30ed}
 .roster{width:min(540px,84vw)}.citizens{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:12px}.citizens button{margin:0}.slot{margin:5px 0;padding:9px 12px;border-radius:9px;background:#1a3044}.slot strong{color:#ffcc74;font-size:14px;margin-right:8px}.slot.now{background:#176251}.roster main button:last-child{background:#28445a;color:white}
-#dateID{display:block;color:#f9df95;cursor:pointer;font-size:12px}.bulan{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px;font-size:13px}.bulan>*{padding:6px 0;border-radius:6px}.bulan span{background:#ffffff12}.bulan .today{background:#ffc863;color:#172e26}#notebook{cursor:pointer;color:#ffe3a2;border-top:1px solid #ffffff26;font-size:12px;padding-top:6px;margin-top:7px;max-width:265px}#talkline:not(:empty){position:fixed;bottom:95px;left:50%;transform:translateX(-50%);max-width:70%;background:#fff2d5;color:#3b2a19;border-radius:18px;padding:10px 18px;font-weight:bold;z-index:4}dialog.chapter .quote{line-height:1.48}dialog.chapter button:hover{border-color:#ffe7a6}aside{background:linear-gradient(140deg,#102f2bea,#132837ed);border:1px solid #b2dcbe44;box-shadow:0 5px 18px #142b2233}dialog.moment{position:fixed;top:auto;bottom:3vh;margin:0 auto;max-height:36vh;overflow-y:auto;width:min(600px,84vw)}dialog.moment::backdrop{background:linear-gradient(transparent 50%,#09192799)}dialog.moment button{display:inline-block;width:auto;margin-right:8px}body:has(dialog.moment[open]) :is(aside,#mini,#tip,#flash){visibility:hidden}#bambooHUD{position:fixed;bottom:73px;left:50%;transform:translateX(-50%);background:#123634ed;color:#ffe195;padding:11px 17px;border:1px solid #eab959;border-radius:22px;font:bold 15px system-ui;white-space:nowrap;pointer-events:none;z-index:8}.relic{background:#112e29;padding:11px;margin:6px;border-radius:10px}.relic small{display:block;margin-top:6px}.relic.won,.clue{color:#ffe495}</style>
+#dateID{display:block;color:#f9df95;cursor:pointer;font-size:12px}.bulan{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px;font-size:13px}.bulan>*{padding:6px 0;border-radius:6px}.bulan span{background:#ffffff12}.bulan .today{background:#ffc863;color:#172e26}#notebook{cursor:pointer;color:#ffe3a2;border-top:1px solid #ffffff26;font-size:12px;padding-top:6px;margin-top:7px;max-width:265px}#talkline:not(:empty){position:fixed;bottom:95px;left:50%;transform:translateX(-50%);max-width:70%;background:#fff2d5;color:#3b2a19;border-radius:18px;padding:10px 18px;font-weight:bold;z-index:4}dialog.chapter .quote{line-height:1.48}dialog.chapter button:hover{border-color:#ffe7a6}aside{background:linear-gradient(140deg,#102f2bea,#132837ed);border:1px solid #b2dcbe44;box-shadow:0 5px 18px #142b2233}dialog.moment{position:fixed;top:auto;bottom:3vh;margin:0 auto;max-height:36vh;overflow-y:auto;width:min(600px,84vw)}dialog.moment::backdrop{background:linear-gradient(transparent 50%,#09192799)}dialog.moment button{display:inline-block;width:auto;margin-right:8px}body:has(dialog.moment[open]) :is(aside,#mini,#tip,#flash){visibility:hidden}#bambooHUD{position:fixed;bottom:73px;left:50%;transform:translateX(-50%);background:#123634ed;color:#ffe195;padding:11px 17px;border:1px solid #eab959;border-radius:22px;font:bold 15px system-ui;white-space:nowrap;pointer-events:none;z-index:8}.relic{background:#112e29;padding:11px;margin:6px;border-radius:10px}.relic small{display:block;margin-top:6px}.relic.won,.clue{color:#ffe495}dialog.chapter.fishing{inset:auto 0 12px;margin:auto;width:min(520px,89vw);padding:11px 15px;min-height:0;background:#102e2eee}dialog.fishing::backdrop{background:transparent;backdrop-filter:none}dialog.fishing h2,dialog.fishing #info{display:none}dialog.fishing main{display:flex;align-items:center;margin:0;gap:12px}dialog.fishing #river{flex:1;height:23px;margin:0}dialog.fishing button{padding:6px;margin:0;width:auto}dialog.fishing>button{font-size:12px;position:static;display:block;margin:3px auto 0;padding:2px 10px}body.casting :is(aside,footer,#tip,#talkline,#save),body:has(dialog.fishing[open]) :is(aside,footer,#tip,#talkline,#save){display:none!important}</style>
 <div id=mini onclick="openMap()"></div><aside><b>DESA CISALAK</b><span id=time></span><small id=dateID onclick="kalender()"></small><div id=stats></div><small id=weather></small><div id=quest onclick="journal()"></div><div id=notebook onclick="showLife()"></div><div id=rush></div></aside><div id=flash></div><i></i><div id=gauge hidden></div><div id=tip></div><span id=msg hidden></span>
 <span hidden id=bambooHUD></span><div id=talkline></div><dialog><h2></h2><div id=goal></div><div id=info></div><main></main><button onclick="closeMenu()">Kembali</button></dialog><span id=save></span>
 <script>/*The MIT License
@@ -638,7 +638,7 @@ function relief(u,v){
 if(u< -50&&v<35){
 let edge=easeHill((-u-50)/12)*easeHill((35-v)/10)
 let rise=easeHill((18-v)/24),peak=easeHill((-u-61)/20)
-return edge*(3.3+rise*(3+9*peak)+easeHill((-u-71)/14)*easeHill((29-v)/14)*3.4+
+let plateau=easeHill((4.8-Math.max(Math.abs(u+81),Math.abs(v+7)))/2);return plateau*18.5+(1-plateau)*edge*(3.3+rise*(3+9*peak)+easeHill((-u-71)/14)*easeHill((29-v)/14)*3.4+
 (.36*Math.sin(.58*u+.34*v)+.21*Math.cos(v*.92))*Math.max(rise,easeHill((u+62)/6)))}
 if(u>58&&v>13&&v<43){
 let d=shoreDist(u,v)
@@ -652,6 +652,101 @@ for(let j=1;j<ridgePath.length;j++){
 let [a,b]=ridgePath[j-1],[c,d]=ridgePath[j],p=c-a,q=d-b,t=Math.max(0,Math.min(1,((u-a)*p+(v-b)*q)/(p*p+q*q)))
 best=Math.min(best,(u-a-t*p)**2+(v-b-t*q)**2)}
 return Math.sqrt(best)}
+const wares=new T.Group(),blinds=new T.Group(),bannerCloth=[],springRipples=[],bazaarLights=[]
+world.add(wares,blinds)
+const traders=['Bu Tini','Bu Yati','Mas Agus'],goodsNames=['Buah Kebun','Sayur & Umbi','Ikan Segar']
+function localDetails(){
+function glow(u,y,v,r,col){
+let m=new T.Mesh(leaf,new T.MeshBasicMaterial({color:col}));m.scale.setScalar(r);m.position.set(u,y,v);world.add(m)}
+function lamp(u,y,v){
+box(u,y+.31,v,.045,.62,.045,oak)
+glow(u,y,v,.36,0xffdf91);box(u,y+.17,v,.38,.09,.38,oak)}
+box(17,.019,28,16,.026,6.6,0xa68864)
+for(let j=0;j<20;j++)box(9.45+j*.795,.036,30.64,.75,.022,.81,j%2?0xcbaa84:0xcfb78d)
+for(let i=0;i<3;i++){
+let u=12+5*i,col=[0xb73e2a,0x146758,0x245078][i]
+box(u,1.32,24.87,4.36,2.62,.16,0x71432e,true)
+for(let j=-5;j<=5;j++)box(u+j*.38,1.38,25,.33,2.62,.08,j%2?0xa56d41:0x895030)
+for(let j=0;j<8;j++)box(u-2.1+j*.6,2.52,28.04,.59,.29,.09,j%2?cream:col)
+box(u,3.11,28.08,3.28,.63,.14,col)
+sign(u,3.11,28.16,goodsNames[i].toUpperCase(),2.91)
+for(let a of [-1,1])lamp(u+a*1.82,2.2,27.81)
+for(let j=0;j<16;j++)box(u-1.91+j*.255,.58,27.51,.242,.97,.06,j%2?0xad764b:0x875435)
+for(let j=-1;j<=1;j++){
+let a=u+j*1.34
+for(let side of [-1,1]){
+box(a,1.24,27+side*.55,1.29,.26,.07,0xcf9858)
+box(a+side*.62,1.24,27,.055,.27,1.1,0xc39055)}
+for(let k=0;k<12;k++){
+let X=a+(k%4-1.5)*.284,Z=26.68+Math.floor(k/4)*.31,Y=1.37+.07*Math.sin(k*3+j)
+if(!i){box(X,Y,Z,.3,.31,.3,[0xd94227,0xffb62c,0x8db945][j+1],false,wares,leaf);box(X+.05,Y+.15,Z,.14,.048,.08,0x427334,false,wares,leaf)}
+else if(i===1){box(X,Y,Z,.28,.39,.27,[0x85bd48,0xff7d2f,0x794797][j+1],false,wares,leaf).rotation.x=.6;box(X,Y+.2,Z,.14,.23,.16,0x458441,false,wares,leaf)}
+else if(k%2===0){box(X+.08,Y,Z,.49,.17,.21,0x9ad4da,false,wares,leaf);box(X-.16,Y,Z,.15,.2,.25,0x447992,false,wares,leaf);box(X+.23,Y+.05,Z+.075,.044,.046,.04,dark,false,wares)}}
+}
+for(let j=-2;j<=2;j++)box(u+j*.79,1.77,27.73,.78,1.36,.09,j%2?0x82583a:0x996745,false,blinds)
+let light=new T.PointLight(0xffb75f,0,6);light.position.set(u,2.19,28.48);world.add(light);bazaarLights.push(light)}
+for(let a of [-1,1]){
+let u=17+a*7.8
+box(u,2,30,.21,4,.21,oak,true)
+for(let j=0;j<3;j++){let y=.36+j*.67;box(u,y,28.1,1.13,.64,.94,0xbb854b,true);for(let k of [-1,1])box(u,y+k*.22,28.59,1.17,.088,.05,oak)}}
+for(let i=0;i<=36;i++){
+let u=9.2+i*15.6/36,y=3.95-.42*Math.sin(i*Math.PI/36)
+box(u,y,30,.45,.04,.043,dark)
+if(i%2)box(u,y-.16,30,.34,.34,.06,[0xef9651,0xf6cd74,0x31a896][i%3],false,world,cone).rotation.x=Math.PI
+else glow(u,y-.07,30,.13,0xffe098)}
+const Y=relief(-81,-7)
+for(let j=-6;j<=6;j++)box(-81+j*.42,Y+.018,-7,.405,.17,4.7,0xae7441)
+for(let j=-2;j<=2;j++){
+box(-81+j*1.17,Y-1.15,-4.88,.19,2.52,.19,oak)
+box(-81+j*1.17,Y+.61,-9.09,.13,1.23,.13,oak)}
+for(let a of [-1,1])box(-81,Y+.71+.34*a,-9.09,5.4,.12,.1,wood)
+box(-83,Y+2.35,-8,.094,4.93,.094,cream)
+for(let j=0;j<14;j++)for(let k=0;k<2;k++){
+let m=new T.Mesh(cube,new T.MeshBasicMaterial({color:k?0xfffef7:0xe43128}))
+m.position.set(-82.92+j*.141,Y+4.46-k*.49,-8);m.scale.set(.155,.5,.07);world.add(m);bannerCloth.push(m)}
+box(-82.7,Y+.6,-6,.82,1.03,.58,wood,true)
+for(let a of [-1,1])box(-82.7+a*.168,Y+1.15,-6,.32,.066,.44,cream).rotation.z=.09*a
+lamp(-82.85,Y+2,-6);box(-83.09,Y+1.29,-6,.078,2.57,.078,oak)
+for(let side of [-1,1]){
+let u=side>0?89:-79,v=side>0?49:37.9
+for(let i=0;i<28;i++){
+let a=i*Math.PI/14,r=3.45+.46*Math.sin(i*8),X=u+Math.cos(a)*r,Z=v+Math.sin(a)*r
+if(Math.sin(a)>.69)continue
+let H=1.3+1.1*Math.cos(i*3)
+box(X,H*.34+relief(X,Z),Z,1.67,H,1.51,0x536154,false,world,leaf)
+box(X,H*.77+relief(X,Z),Z,1.31,.52,1.32,0x60863f,false,world,leaf)
+for(let j=0;j<4;j++)box(X+.26*j,.34,Z+.49,.19,.95,.16,0x477440,false,world,leaf).rotation.z=.38*j-.59}
+if(side>0){
+round(u,.032,v,5.9,.09,0x34989a)
+for(let j=0;j<3;j++){let o=new T.Mesh(new T.RingGeometry(.974,1,44),new T.MeshBasicMaterial({color:0xbaffef,transparent:true}));o.rotation.x=-Math.PI/2;o.position.set(u,.097,v);world.add(o);springRipples.push(o)}
+}else for(let j=0;j<23;j++){
+let X=u+Math.cos(j*2.4)*(1+j*.055),Z=v+Math.sin(j*2.4)*(1+j*.055),h=.26+j%4*.094
+box(X,h*.5,Z,.094,h,.09,cream)
+let cap=new T.Mesh(leaf,new T.MeshBasicMaterial({color:j%3?0x66edca:0x91afff}));cap.scale.set(.41,.23,.41);cap.position.set(X,h,Z);world.add(cap)}
+let light=new T.PointLight(0x7fffe3,8,6);light.position.set(u,1.2,v);world.add(light)}
+}
+function extraFrame(t){
+wares.visible=!closed(15);blinds.visible=!wares.visible
+bazaarLights.forEach(o=>o.intensity=Math.hypot(x-17,z-28)<25?(s.h>=17||s.h<8?9:3):0)
+bannerCloth.forEach((m,i)=>m.position.z=-8+.021*Math.floor(i/2)*Math.sin(t*4-i*.41))
+springRipples.forEach((m,i)=>{let f=(t*.43+i/3)%1;m.scale.setScalar(.15+2.48*f);m.material.opacity=.66*(1-f)})}
+function peakBook(){
+let record=s.ascent
+infoPage('Buku Pendaki · Puncak Cisalak',record?'Pendakian pertama · '+tanggal(record).label:'Ada halaman kosong di antara catatan pendaki. Tulis tanggal kedatanganmu di sini.',(!record?btn('Tanda tangani buku','Catat pendakian pertama','s.ascent=s.day;persist();peakBook()'):'')+btn('Pandang lembah','V untuk kembali ke kamera belakang','peakView()'))}
+function peakView(){closeMenu();look=yaw=-2.08;tilt=pitch=-.27;third=false}
+function grove(kind){
+let tag=kind?'springDay':'glowDay'
+if(s[tag]===s.day)return infoPage(kind?'Mata air':'Jamur embun','Kembali besok pagi.')
+s[tag]=s.day
+if(kind){let e=s.e;s.e=Math.min(100,s.e+20);gain('Berendam · +'+(s.e-e)+' energi')}
+else{s.valley.rock++;gain('Di balik jamur bercahaya ada kristal · +1')}}
+function buyFood(i){
+if(closed(15)||s.m<5)return
+s.m-=5;s.f=Math.min(100,s.f+18);closeMenu();gain(['Rujak buah','Pecel','Ikan bakar'][i]+' · kenyang +18')}
+function vendor(i){
+if(shopOff(15))return
+infoPage(traders[i]+' · '+goodsNames[i],['Mangga manis baru turun dari kebun. Mau dibikinin rujak?','Bayamnya dipetik subuh tadi. Bumbu pecelnya aku ulek sendiri.','Nila dari danau, dibakar pakai kecap. Mau satu?'][i],btn(['Rujak buah','Pecel','Ikan bakar'][i]+' · Rp5.000','Kenyang +18','buyFood('+i+')',s.m<5||s.f>=100)+btn('Jual hasil panen','Lihat harga dan isi tas','market()'))}
+
 function geography(){
 let seed=887,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 for(let o of world.children){
@@ -715,7 +810,7 @@ if(i<32)pine(u,v,4+rand()*6,true);else stone(u,v,1+rand()*2)}
 for(let i=0;i<30;i++){
 let u=-91+rand()*5,v=-16+i*1.72
 stone(u,v,3+rand()*4)}
-for(let [u,v,name] of [[-51,29,'HUTAN BAMBU'],[-61,17,'PUNCAK CISALAK'],[-81,-7,'PUNCAK CISALAK']]){
+for(let [u,v,name] of [[-51,29,'HUTAN BAMBU'],[-61,17,'PUNCAK CISALAK'],[-81,-9,'PUNCAK CISALAK']]){
 let y=relief(u,v)
 box(u,y+.84,v,.14,1.83,.16,wood);sign(u,y+1.84,v,name,3.4);world.children.at(-1).material.side=T.DoubleSide}
 }
@@ -1141,7 +1236,7 @@ box(X,2.93,Z-2.31,2.26,.97,.06,paint)
 box(X,3.03,Z-2.25,.51,.51,.05,0xffdb86,false,world,leaf)
 }
 function houseAt(u,v){return homes.find(h=>Math.abs(u-h.X)<3.74&&v>h.Z-2.75&&v<h.Z+2.74)}
-function deck(u,v){
+function deck(u,v){if(Math.abs(u+81)<2.72&&Math.abs(v+7)<2.35)return .102;
 if(houseAt(u,v))return 1.435
 for(let h of homes)if(Math.abs(u-h.X)<1.11&&v>=h.Z+2.72&&v<h.Z+5.01)return 1.41-.225*Math.min(5,Math.floor((v-h.Z-2.72)/.37))
 if(Math.abs(u)<2.56&&Math.abs(v-49)<3.21)return .109
@@ -1162,7 +1257,7 @@ let angle=i*.225,rad=105+rnd()*23,H=25+rnd()*34
 box(Math.cos(angle)*rad*1.34,H*.27,30+Math.sin(angle)*rad,66,H,67,i%2?0x458a79:0x5a9181,false,world,mountain)}
 for(let i=0;i<28;i++){
 let a=i*.225
-box(Math.cos(a)*125,1,30+Math.sin(a)*77,51,14+rnd()*25,42,i%2?0x659e51:0x387b51,false,world,leaf)}
+box(Math.cos(a)*145,1,30+Math.sin(a)*101,51,14+rnd()*25,42,i%2?0x659e51:0x387b51,false,world,leaf)}
 for(let i=0;i<20;i++)box(rnd()*160-80,13+rnd()*16,rnd()*140-45,13+rnd()*15,3,6,0xfff6df,false,world,leaf)
 for(let X=-50;X<50;X+=10){palm(X,-17,5+rnd()*4);palm(X,69,5+rnd()*4)}
 for(let X of [-44,-27,17,33,46])cottage(X,60)
@@ -1180,7 +1275,7 @@ for(let Z=22;Z<64;Z+=.75)if(Z<46||Z>52)for(let a of [-1,1])box(a*1.21,.038,Z,.25
 box(0,.005,49,151,.06,5.48,0x369ca3)
 for(let i=0;i<110;i++)box(rnd()*110-55,.043,rnd()*5.1+46.44,.38+rnd()*1.24,.015,.09,0x85dacf)
 const waterFX=new T.Group();world.add(waterFX)
-function depthAt(u,v){
+function depthAt(u,v){if(u>85&&v>45&&v<53)return Math.max(0,Math.min(.84,(2.95-Math.hypot(u-89,v-49))*.63));
 if(deck(u,v))return 0
 let bank=Math.min(2.74-Math.abs(v-49),75.5-Math.abs(u))
 for(let a of [-1,1])bank=Math.max(bank,(1-Math.hypot((u-71*a)/5.45,(v-49)/5.06))*5)
@@ -1280,11 +1375,11 @@ box(-10.39,.89,45.45,.13,1.86,.14,oak)
 for(let i=0;i<3;i++){
 let X=12+i*5
 for(let a of [-1,1])box(X+a*2.02,1.48,27,.16,2.94,.16,oak)
-for(let j=0;j<8;j++)box(X-2.1+j*.6,2.86,26.55,.61,.15,3,j%2?cream:[0xc54f31,0x247d67,0xe4971e][i]).rotation.x=.21
+for(let j=0;j<8;j++)box(X-2.1+j*.6,2.86,26.55,.61,.15,3,j%2?cream:[0xc54f31,0x247d67,0x245078][i]).rotation.x=.21
 table(X,27,4.34,1.34,1.05)
-for(let n=-4;n<=4;n++)for(let a of [-1,1])round(X+n*.4,1.28,27+a*.24,.38,.43,[0xd74920,0x79ae34,0xffb220][i],leaf)
+
 employee(X,25.86,colors[i])}
-sign(17,3.26,28.22,'PASAR  PAGI',5.5)
+sign(17,4.22,30.11,'PASAR  PAGI',5.5)
 sign(17,2.33,63.04,'PONDOK',2.4)
 southSign(12,2.42,57.35,'PONDOK',3.7)
 for(let X of [10.3,13.7])box(X,1.31,57.46,.14,2.58,.15,oak)
@@ -1437,16 +1532,66 @@ function stockText(){return s.farm.stock.map((n,i)=>(crops[i]?.[0]||'Ikan')+' ×
 function sellStock(){
 let cash=wildTotal()+dairyPrice()+s.farm.stock.reduce((sum,n,i)=>sum+n*(crops[i]?.[3]||32),0)
 basket().stock.fill(0);if(s.cabin.bench&&cash)cash+=5;s.m+=cash;s.ranch.goods.fill(0);s.farm.stock.fill(0);if(s.m>=3000)s.win=true;closeMenu();farmSave('Bu Yati bayar '+rp(cash)+'.')}
+const fishingSet=new T.Group(),nilaModel=new T.Group(),hookFloat=new T.Group()
+world.add(fishingSet);fishingSet.add(nilaModel,hookFloat);fishingSet.visible=false
+let catchPose=null
+const rodAim=new T.Vector3(0,1,0)
+function tackle(w,color){
+return box(0,0,0,w,1,w,color,false,fishingSet)}
+const poleA=tackle(.046,0xd59639),poleB=tackle(.028,0x583520),thread=tackle(.009,0xffffff)
+thread.material=new T.MeshBasicMaterial({color:0xf0fff6})
+function connectRod(o,a,b){
+let vec=b.clone().sub(a)
+o.position.copy(a).lerp(b,.5);o.scale.y=vec.length();o.quaternion.setFromUnitVectors(rodAim,vec.normalize())}
+for(let a of [-1,1]){
+let o=box(0,.064*a,0,.138,.171,.138,white,false,hookFloat,leaf)
+o.material=new T.MeshBasicMaterial({color:a===1?0xff442b:0xfff8d4})
+box(a*.097,.17,0,.035,.055,.05,dark,false,nilaModel,leaf)
+box(a*.101,.035,0,.036,.21,.085,0x376778,false,nilaModel,leaf).rotation.x=.49
+box(0,-.32,.065*a,.081,.21,.115,0x408494,false,nilaModel,leaf).rotation.x=-a*.65}
+box(0,0,0,.23,.59,.31,0x84c6d3,false,nilaModel,leaf)
+box(0,0,.14,.073,.34,.11,0x38788b,false,nilaModel,leaf)
+const biteRipple=new T.Mesh(new T.RingGeometry(.951,1,36),new T.MeshBasicMaterial({color:0xb7fff3,transparent:true}))
+biteRipple.rotation.x=-Math.PI/2;fishingSet.add(biteRipple)
+function fishCamera(now){
+let live=fishing&&dlg.open&&dlg.className==='chapter fishing'
+if(!live&&catchPose&&(now>catchPose.end||dlg.open||strength>.18))catchPose=null
+let tripFish=live?fishing:catchPose
+if(fishingSet.visible!==!!tripFish)document.body?.classList?.toggle?.("casting",!!tripFish);fishingSet.visible=!!tripFish
+if(!tripFish)return
+let lake=tripFish.lakeTrip,sec=Math.max(0,(now-tripFish.start)/1000),pull=live?0:easeHill(1-(tripFish.end-now)/950),throwing=easeHill(sec/.78)
+let X=lake?64:-9,Z=lake?34:47.21,Y=lake?.28:.16
+fishingSet.position.set(X,Y,Z);fishingSet.rotation.y=lake?Math.PI/2:0
+hero.visible=true;hero.position.set(X,Y,Z);hero.rotation.set(0,fishingSet.rotation.y,0)
+shadow.visible=false
+let bite=live&&throwing===1&&Math.abs(floatX()-fishing.zone-10)<(hasRelic(2)?16:10)
+let swing=1-easeHill(sec/.52),bend=swing*1.54+pull*.93+.28+.04*Math.sin(sec*4)-(bite?.11:0)
+let arm=bodyRig.arms[1];arm.rotation.set(-1.23-.92*swing-.58*pull,0,-.16)
+bodyRig.arms[0].rotation.set(-.82-.33*pull,-.46,.53)
+let point=(a,b,c)=>new T.Vector3(a,b,c),hand=point(0,-.42,.04).applyEuler(arm.rotation).add(arm.position)
+let mid=hand.clone().add(point(0,1.07*Math.sin(bend+.09),1.07*Math.cos(bend+.09))),tip=mid.clone().add(point(0,.92*Math.sin(bend-.13),.92*Math.cos(bend-.13)))
+let level=(lake?.068:.049)-Y
+let bob=point(.39,level+.058+.034*Math.sin(sec*6)-(bite?.097:0),lake?4.45:3.51)
+bob.lerp(tip,1-throwing);bob.y+=3.6*throwing*(1-throwing)
+let rise=point(.39,tip.y-.53,tip.z+.16*Math.sin(sec*9));bob.lerp(rise,pull)
+connectRod(poleA,hand,mid);connectRod(poleB,mid,tip);connectRod(thread,tip,bob)
+hookFloat.position.copy(bob)
+nilaModel.visible=!!tripFish.hit&&pull>.04;nilaModel.position.copy(bob);nilaModel.position.y-=.33;nilaModel.rotation.set(.49*Math.sin(sec*19),.34*Math.sin(sec*15),.3*Math.cos(sec*12))
+let beat=(sec*(bite?3:1.4))%1
+biteRipple.visible=throwing>.97&&pull<.15;biteRipple.position.set(bob.x,level+.015,bob.z);biteRipple.scale.setScalar(.11+.61*beat);biteRipple.material.opacity=1-beat
+let cameraSpot=point(-4.4,2.25,.54).applyQuaternion(fishingSet.quaternion).add(fishingSet.position)
+cam.position.copy(cameraSpot);cam.lookAt(point(0,.65+.64*pull,1.65).applyQuaternion(fishingSet.quaternion).add(fishingSet.position))}
+
 let fishing=null
 function castLine(lakeTrip=false){
-fishing={lakeTrip,start:performance.now(),zone:28+Math.random()*43}
+catchPose=null;fishing={lakeTrip,start:performance.now(),zone:28+Math.random()*43}
 showPanel(lakeTrip?'Danau Lazuardi':'Sungai Cibening','Tarik kail saat pelampung putih masuk area hijau.', '<div id="river"><div style="left:'+(fishing.zone-(hasRelic(2)?6:0))+'%;width:'+(hasRelic(2)?32:20)+'%"></div><span id="float"></span></div>'+btn('Tarik kail!','Klik atau tekan Spasi','reelFish()'),'chapter fishing')}
 function floatX(){return 50+47*Math.sin((performance.now()-fishing.start)*(hasRelic(2)?.00245:.0033))}
 function reelFish(){
 if(!fishing||dlg.className!=='chapter fishing'||!dlg.open)return
 let hit=Math.abs(floatX()-fishing.zone-10)<(hasRelic(2)?16:10)
 if(fishing.lakeTrip&&s.h>=16&&s.h<19&&!hasRelic(2)){let r=relicState();r.streak=hit?(r.day===s.day?r.streak:0)+1:0;r.day=s.day;if(r.streak===3)earn(2)}
-let found=hit&&fishing.lakeTrip
+catchPose={...fishing,hit,end:performance.now()+1650};let found=hit&&fishing.lakeTrip
 if(found&&villageLife().quest===6&&s.h>=17&&s.h<19&&s.valley.stage!==3){fishing=null;readLetter(6);return}
 if(hit)s.farm.stock[3]++;if(found)s.valley.catch++
 fishing=null;closeMenu();farmSave(hit?'Dapat ikan nila! Jual di pasar seharga Rp32.000.':'Ikannya lepas! E buat lempar kail lagi.');if(found&&s.valley.stage===3)advanceValley('Intan','Ada gerigi kuningan tersangkut di senar! Bawa gerigi dan kristal ke Raka di Kota Arunika.')}
@@ -2085,7 +2230,11 @@ let l=box(-22+i*1.54,3.52+Math.sin(i*.72)*.35,31.96,.64,.86,.64,white,false,fest
 l.material=new T.MeshBasicMaterial({color:[0xffb338,0xff7456,0xffde83][i%3]})}
 function regionAction(){
 if(ride)return null
-if(Math.hypot(x+81,z+7)<3.3)return ['Pandang lembah dari puncak',()=>{look=yaw=-2.08;tilt=pitch=-.27;third=false;alertCity('Puncak Cisalak · V untuk kembali ke kamera belakang',4)}];let secret=trialAction();if(secret)return secret;let actHere=lifeAction();if(actHere)return actHere
+if(Math.hypot(x+81,z+7)<3.3)return ['Buku pendaki & panorama',peakBook]
+if(Math.hypot(x-89,z-49)<3.3)return ['Berendam di mata air',()=>grove(true)]
+if(Math.hypot(x+79,z-37.9)<2.85)return ['Periksa jamur embun',()=>grove(false)]
+if(z>27.6&&z<30.25&&x>9.5&&x<24.5){let i=Math.round((x-12)/5);return [closed(15)?'Jam buka pasar':goodsNames[i]+' · '+traders[i],()=>vendor(i)]}
+let secret=trialAction();if(secret)return secret;let actHere=lifeAction();if(actHere)return actHere
 let v=s.valley
 if(cavern(x,z)){
 let i=rockNodes.findIndex((n,i)=>Math.hypot(n.position.x-x,n.position.z-z)<2.25&&v.mined[mineKey(i)]!==s.day)
@@ -2874,10 +3023,13 @@ n.stops.push({key:'visit'+n.name,arrive:1200+(i%5)*15})}})
 }
 function minsNow(){return s.h*60+(s.min||0)+minuteCarry}
 function clockText(t){return String(Math.floor(t/60)).padStart(2,'0')+'.'+String(Math.floor(t%60)).padStart(2,'0')}
+for(let i=0;i<3;i++)placesOfDay['jual'+i]=[goodsNames[i],12+i*5,26]
 function agenda(n){
 let stops=n.stops
 if(biodata.has(n.name))stops=stops.map(e=>shower(Math.floor(e.arrive/60))&&['danau','bunga','padi','kebun','pantai','kail','pondok','bambu'].includes(e.key)?{arrive:e.arrive,key:biodata.get(n.name)%2?'terasKopi':'jajan'}:e)
 stops=lifeRoute(n,stops)
+let sell=traders.indexOf(n.name)
+if(sell>=0&&tanggal().t.getUTCDay()!==1)stops=[{arrive:420,key:'jual'+sell},{arrive:960,key:'jual'+sell},...stops.filter(p=>p.arrive>960)]
 if(s.valley.stage===8&&s.valley.festival===s.day&&n.name!=='Nara'){
 let guest=Object.keys(s.valley.invites||{}).filter(w=>w!=='Nara').indexOf(n.name)
 if(guest>=0){
@@ -2947,7 +3099,7 @@ n.at=at
 let face=at.moving||at.shopping?at.angle:houseAt(at.x,at.z)?0:n.face
 let dist=Math.hypot(x-at.x,z-at.z)
 if(!at.moving&&at.label==='Pasar Pagi · teras')face=n.name==='Bang Jali'?Math.PI/2:-Math.PI/2
-if(!at.moving&&dist<3)face=Math.atan2(x-at.x,z-at.z)
+if(goodsNames.includes(at.label))face=0;if(!at.moving&&dist<3)face=Math.atan2(x-at.x,z-at.z)
 p.rotation.y=turn(p.rotation.y,face,13,dt)
 let moving=at.moving&&!dlg.open&&!document.hidden
 if(moving)n.phase+=dt*7*n.pace
@@ -3001,7 +3153,7 @@ if(typeof o==='number')check(Number.isFinite(o)&&Math.abs(o)<1e12)
 if(typeof o==='string')check(o.length<=2048&&(path==='.n'||path==='.cabin.name'||path.startsWith('.valley.letters.'))&&!/[<>]/.test(path==='.cabin.name'||path==='.n'?'':o))
 if(o&&typeof o==='object')for(let [k,value] of Object.entries(o)){check(!/[<>&"']/.test(k)&&!['__proto__','prototype','constructor'].includes(k));scan(value,path+'.'+k)}}
 scan(v)
-if(v.relic)check(num(v.relic.owned,0,255)&&num(v.relic.hints,0,255)&&num(v.relic.best)&&num(v.relic.streak,0,3)&&num(v.relic.day)&&num(v.relic.runes,0,7))
+if(v.ascent!==undefined)check(num(v.ascent,1,v.day));if(v.relic)check(num(v.relic.owned,0,255)&&num(v.relic.hints,0,255)&&num(v.relic.best)&&num(v.relic.streak,0,3)&&num(v.relic.day)&&num(v.relic.runes,0,7))
 if(v.desa){let d=v.desa;check(Array.isArray(d.projects)&&d.projects.length===4&&d.projects.every(n=>num(n,0,1))&&num(d.quest,0,7)&&num(d.lower,0,3)&&[0,3,10,11,12].includes(d.pair)&&d.dates&&typeof d.dates==='object'&&Object.values(d.dates).every(m=>m&&typeof m==='object'&&Object.values(m).every(x=>num(x))))}
 if(v.wild)check(Array.isArray(v.wild.stock)&&v.wild.stock.length===herbs.length&&v.wild.stock.every(n=>num(n))&&v.wild.cut&&typeof v.wild.cut==="object"&&Object.values(v.wild.cut).every(n=>num(n)))
 check(num(v.day,1)&&num(v.h,7,23)&&num(v.min,0,59)&&num(v.m,-1e9)&&num(v.k)&&num(v.f,0,100)&&num(v.e,0,100)&&num(v.love||0,0,3))
@@ -3111,7 +3263,7 @@ if(!ride&&Math.abs(x)>69&&Math.abs(x)<73.61&&Math.abs(z-49)<1.65)hint='Terobos a
 if(visitTime()&&Math.hypot(x+13,z-30)<3.5&&!ride&&!inCabin(x,z))hint='T · Sambut '+visitor();else if(pal)hint+=(hint?'　':'')+'T · '+pal.name
 if($('#tip').textContent!==hint)$('#tip').textContent=hint
 
-driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);if(wildGroup.userData.day!==s.day){wildDay();wildGroup.userData.day=s.day}waterTick(citySeconds);riceWind.value=citySeconds*1.85;lifeFrame(now);trailFrame(dt);shot(now);cam.updateMatrixWorld();clearLabels();renderer.render(world,cam);requestAnimationFrame(loop)}
+driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);if(wildGroup.userData.day!==s.day){wildDay();wildGroup.userData.day=s.day}waterTick(citySeconds);extraFrame(citySeconds);riceWind.value=citySeconds*1.85;lifeFrame(now);trailFrame(dt);shot(now);fishCamera(now);cam.updateMatrixWorld();clearLabels();renderer.render(world,cam);requestAnimationFrame(loop)}
 dlg.oncancel=e=>{if(menuLock)e.preventDefault();else prologueAt=null}
-finishPerson(hero);villageArt();trailBuild();geography();batchTown();naturalLight();villageStart();requestAnimationFrame(loop)
+finishPerson(hero);villageArt();trailBuild();geography();localDetails();batchTown();naturalLight();villageStart();requestAnimationFrame(loop)
 </script>
