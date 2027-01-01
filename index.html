@@ -46,7 +46,7 @@ select{padding:9px;border-radius:8px}button:disabled{opacity:.35}
 .roster{width:min(540px,84vw)}.citizens{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:12px}.citizens button{margin:0}.slot{margin:5px 0;padding:9px 12px;border-radius:9px;background:#1a3044}.slot strong{color:#ffcc74;font-size:14px;margin-right:8px}.slot.now{background:#176251}.roster main button:last-child{background:#28445a;color:white}
 #dateID{display:block;color:#f9df95;cursor:pointer;font-size:12px}.bulan{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px;font-size:13px}.bulan>*{padding:6px 0;border-radius:6px}.bulan span{background:#ffffff12}.bulan .today{background:#ffc863;color:#172e26}#notebook{cursor:pointer;color:#ffe3a2;border-top:1px solid #ffffff26;font-size:12px;padding-top:6px;margin-top:7px;max-width:265px}#talkline:not(:empty){position:fixed;bottom:95px;left:50%;transform:translateX(-50%);max-width:70%;background:#fff2d5;color:#3b2a19;border-radius:18px;padding:10px 18px;font-weight:bold;z-index:4}dialog.chapter .quote{line-height:1.48}dialog.chapter button:hover{border-color:#ffe7a6}aside{background:linear-gradient(140deg,#102f2bea,#132837ed);border:1px solid #b2dcbe44;box-shadow:0 5px 18px #142b2233}dialog.moment{position:fixed;top:auto;bottom:3vh;margin:0 auto;max-height:36vh;overflow-y:auto;width:min(600px,84vw)}dialog.moment::backdrop{background:linear-gradient(transparent 50%,#09192799)}dialog.moment button{display:inline-block;width:auto;margin-right:8px}body:has(dialog.moment[open]) :is(aside,#mini,#tip,#flash){visibility:hidden}#bambooHUD{position:fixed;bottom:73px;left:50%;transform:translateX(-50%);background:#123634ed;color:#ffe195;padding:11px 17px;border:1px solid #eab959;border-radius:22px;font:bold 15px system-ui;white-space:nowrap;pointer-events:none;z-index:8}.relic{background:#112e29;padding:11px;margin:6px;border-radius:10px}.relic small{display:block;margin-top:6px}.relic.won,.clue{color:#ffe495}dialog.chapter.fishing{inset:auto 0 12px;margin:auto;width:min(520px,89vw);padding:11px 15px;min-height:0;background:#102e2eee}dialog.fishing::backdrop{background:transparent;backdrop-filter:none}dialog.fishing h2,dialog.fishing #info{display:none}dialog.fishing main{display:flex;align-items:center;margin:0;gap:12px}dialog.fishing #river{flex:1;height:23px;margin:0}dialog.fishing button{padding:6px;margin:0;width:auto}dialog.fishing>button{font-size:12px;position:static;display:block;margin:3px auto 0;padding:2px 10px}body.casting :is(aside,footer,#tip,#talkline,#save),body:has(dialog.fishing[open]) :is(aside,footer,#tip,#talkline,#save){display:none!important}</style>
 <div id=mini onclick="openMap()"></div><aside><b>DESA CISALAK</b><span id=time></span><small id=dateID onclick="kalender()"></small><div id=stats></div><small id=weather></small><div id=quest onclick="journal()"></div><div id=notebook onclick="showLife()"></div><div id=rush></div></aside><div id=flash></div><i></i><div id=gauge hidden></div><div id=tip></div><span id=msg hidden></span>
-<span hidden id=bambooHUD></span><div id=talkline></div><dialog><h2></h2><div id=goal></div><div id=info></div><main></main><button onclick="closeMenu()">Kembali</button></dialog><span id=save></span>
+<span hidden id=bambooHUD></span><span hidden id=rateMeter style="position:fixed;bottom:12px;left:12px;color:#ceffbc;background:#102d29de;padding:5px 10px;border-radius:7px;z-index:10;font:bold 13px monospace;pointer-events:none"></span><div id=talkline></div><dialog><h2></h2><div id=goal></div><div id=info></div><main></main><button onclick="closeMenu()">Kembali</button></dialog><span id=save></span>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -113,7 +113,66 @@ render()}
 
 const T=THREE,world=new T.Scene(),cam=new T.PerspectiveCamera(72,1,.04,180),renderer=new T.WebGLRenderer({antialias:true}),screen3=renderer.domElement
 document.body.append(screen3)
-function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+let quality=1,fpsOn=false,framesSeen=0,frameStart=0,shadowClockMs=-1e5
+const presets=['Low','Medium','High'],farmsLOD=[],zones=[],peopleMeshes=new Map()
+try{let q=JSON.parse(localStorage.getItem('cisalak.graphics'));if(q&&[0,1,2].includes(q.level)){quality=q.level;fpsOn=q.counter===true}}catch{}
+function graphicsMenu(){
+showPanel('Grafis','<small>Aktif · '+presets[quality]+'　/　F3 untuk tampilkan atau sembunyikan FPS</small>',presets.map((p,i)=>btn((quality===i?'✓ ':'')+p,['Resolusi ringan · tanpa bayangan dinamis','Seimbang · detail penuh dari dekat','Detail tinggi · jarak pandang lebih jauh'][i],'setGraphics('+i+')')).join('')+btn('FPS · '+(fpsOn?'Aktif':'Mati'),'Lihat jumlah gambar per detik','toggleMeter();graphicsMenu()')+btn('Kembali ke HP','','phone()'),'chapter roster')}
+function saveGraphics(){try{localStorage.setItem('cisalak.graphics',JSON.stringify({level:quality,counter:fpsOn}))}catch{}}
+function toggleMeter(){fpsOn=!fpsOn;saveGraphics();framesSeen=frameStart=0;$('#rateMeter').hidden=!fpsOn;$('#rateMeter').textContent='… FPS'}
+function setGraphics(i){quality=i;saveGraphics();resize();shadowSetup();graphicsMenu()}
+function shadowSetup(){
+if(!renderer.shadowMap)return
+renderer.shadowMap.enabled=quality>0;renderer.shadowMap.autoUpdate=false
+let size=[512,1024,1536][quality],sh=sun.shadow
+if(sh.mapSize.x!==size){sh.map?.dispose();sh.map=null;sh.mapSize.set(size,size)}
+renderer.shadowMap.needsUpdate=true;shadowClockMs=-1e5}
+function makeCrowd(){
+let totals=new Map()
+for(let n of townsfolk){
+n.parts=[]
+n.p.traverse(o=>{if(!o.isMesh||!o.material.isMeshLambertMaterial)return
+n.parts.push(o);totals.set(o.geometry,1+(totals.get(o.geometry)||0));o.layers.set(2)})}
+for(let [g,N] of totals){
+let b=new T.InstancedMesh(g,new T.MeshLambertMaterial({flatShading:true}),N)
+b.instanceMatrix.setUsage(T.DynamicDrawUsage);b.frustumCulled=false;b.castShadow=b.receiveShadow=true
+b.setColorAt(0,new T.Color(0xffffff));b.instanceColor.setUsage(T.DynamicDrawUsage)
+peopleMeshes.set(g,b);world.add(b)}
+for(let group of [wares,blinds]){
+let bins=new Map()
+for(let o of group.children)if(o.isMesh){if(!bins.has(o.geometry))bins.set(o.geometry,[]);bins.get(o.geometry).push(o)}
+for(let [g,items] of bins){
+let b=new T.InstancedMesh(g,new T.MeshLambertMaterial({flatShading:true}),items.length)
+items.forEach((o,i)=>{o.updateMatrix();b.setMatrixAt(i,o.matrix);b.setColorAt(i,o.material.color);group.remove(o)})
+b.receiveShadow=true;group.add(b)}}
+}
+const viewVolume=new T.Frustum(),clipMatrix=new T.Matrix4(),bodySphere=new T.Sphere(new T.Vector3(),1.65)
+function prepareDraw(now){
+let meter=$('#rateMeter');meter.hidden=!fpsOn
+if(fpsOn){
+if(!frameStart||document.hidden){frameStart=now;framesSeen=0}
+else if(++framesSeen&&now-frameStart>=700){meter.textContent=Math.round(1000*framesSeen/(now-frameStart))+' FPS · '+presets[quality];framesSeen=0;frameStart=now}}
+if(renderer.shadowMap&&quality&&now-shadowClockMs>=[0,65,30][quality]){renderer.shadowMap.needsUpdate=true;shadowClockMs=now}
+for(let [m,u,v] of farmsLOD){
+let d=Math.hypot(cam.position.x-u,cam.position.z-v)
+m.geometry=d<[8,15,28][quality]?riceGeo:d<[20,30,48][quality]?riceMid:riceFar
+m.visible=d<[43,63,95][quality]}
+for(let [m,u,v] of zones)m.visible=(u-x)**2+(v-z)**2<[46,66,100][quality]**2
+viewVolume.setFromProjectionMatrix(clipMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
+for(let b of peopleMeshes.values())b.count=0
+for(let n of townsfolk){
+let p=n.p,d=Math.hypot(p.position.x-x,p.position.z-z)
+if(!p.visible||!p.parent.visible||d>[30,48,78][quality])continue
+bodySphere.center.copy(p.position);bodySphere.center.y+=1
+if(d>11&&!viewVolume.intersectsSphere(bodySphere))continue
+p.updateWorldMatrix(true,true)
+for(let o of n.parts){
+if(!o.visible||!o.parent.visible||d>[8,15,26][quality]&&Math.max(o.scale.x,o.scale.y,o.scale.z)<.14)continue
+let b=peopleMeshes.get(o.geometry);b.setMatrixAt(b.count,o.matrixWorld);b.setColorAt(b.count++,o.material.color)}}
+for(let b of peopleMeshes.values()){b.visible=b.count>0;if(b.visible){b.instanceMatrix.needsUpdate=b.instanceColor.needsUpdate=true}}}
+
+
+function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,[.76,1,1.35][quality]));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 onresize=resize;resize()
 world.background=new T.Color(0xaddff1);world.fog=new T.FogExp2(0xb4def4,.018)
 let sky=new T.HemisphereLight(0xfffaff,0xe9cabc,1.75),sun=new T.DirectionalLight(0xffefd4,2)
@@ -819,12 +878,15 @@ function batchTown(){
 let sets=new Map()
 for(let o of world.children.slice()){
 if(!o.isMesh||o.isInstancedMesh||!o.material.isMeshLambertMaterial)continue
-let group=sets.get(o.geometry)||[]
-group.push(o);sets.set(o.geometry,group)}
-for(let [geometry,items] of sets){
+let small=(o.geometry===cube||o.geometry===leaf)&&Math.max(o.scale.x,o.scale.y,o.scale.z)<4
+let u=small?Math.floor(o.position.x/24)*24+12:null,v=small?Math.floor(o.position.z/24)*24+12:null
+let id=o.geometry.id+'_'+u+'_'+v
+if(!sets.has(id))sets.set(id,[o.geometry,[],u,v])
+sets.get(id)[1].push(o)}
+for(let [geometry,items,u,v] of sets.values()){
 let mesh=new T.InstancedMesh(geometry,new T.MeshLambertMaterial({flatShading:true}),items.length)
 items.forEach((o,i)=>{o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,o.material.color);world.remove(o)})
-terrainDetail(mesh);world.add(mesh)}
+terrainDetail(mesh);world.add(mesh);if(u!==null)zones.push([mesh,u,v])}
 }
 
 function tank(){return selected===bike?'motor':'mobil'}
@@ -1026,7 +1088,7 @@ out+='<g pointer-events="none" transform="translate('+x+' '+z+') rotate('+(-yaw*
 let frame=mini?[x-21,z-15,42,30].join(' '):'-86 -16 182 84'
 return '<svg style="display:block;width:100%" viewBox="'+frame+'" xmlns="http://www.w3.org/2000/svg">'+out+'</svg>'}
 function refreshMap(now){
-if(now-mapTick<105)return
+if(now-mapTick<[240,160,105][quality])return
 mapTick=now
 if(order!==oldOrder){destination=null;oldOrder=order}
 let status=directions()
@@ -1043,14 +1105,14 @@ $('main').innerHTML=atlas(false)+'<div class="places">'+targets().map(([name,a,b
 if(!dlg.open)dlg.showModal()
 }
 
-function phone(app=''){if(app==='Rahasia')return collection();if(app==='Desa')return showLife();if(app==='Kalender')return kalender();if(app==='Musik')return musicPanel();if(app==='Save'){saveScreen();return}if(app==='Ojol'){jobBoard();return}if(app==='Pesan'){journal();return}if(app==='Peta'){openMap();return}
+function phone(app=''){if(app==='Grafis')return graphicsMenu();if(app==='Rahasia')return collection();if(app==='Desa')return showLife();if(app==='Kalender')return kalender();if(app==='Musik')return musicPanel();if(app==='Save'){saveScreen();return}if(app==='Ojol'){jobBoard();return}if(app==='Pesan'){journal();return}if(app==='Peta'){openMap();return}
 dlg.className='phone'
 $('#goal').hidden=app!=='Dompet'
 $('h2').innerHTML='<small>'+String(s.h).padStart(2,0)+'.'+String(s.min||0).padStart(2,0)+'　　●●●  5G　▰</small>'+(app||'Rantau OS')
 $('#info').innerHTML=app?'<button onclick="phone()">‹ Beranda</button>':'Hari '+s.day+'　•　'+rp(s.m)
 let apps=['Ojol','Belanja','Kontak','Usaha','Bensin','Peta','Dompet','Tas','Garasi']
 let icons=['🛵','🛒','💌','🍜','⛽','🗺️','💳','🎒','🚘']
-{apps.unshift("Rahasia","Desa","Save","Pesan","Kalender","Musik");icons.unshift("🗝️","🌾","💾","💬","📆","🎵")}
+{apps.unshift("Grafis","Rahasia","Desa","Save","Pesan","Kalender","Musik");icons.unshift("⚙️","🗝️","🌾","💾","💬","📆","🎵")}
 let grid='<div class=apps>'+apps.map((v,i)=>'<button data-app="'+v+'" onclick="phone(this.dataset.app)"><span>'+icons[i]+'</span>'+v+'</button>').join('')+'</div>'
 let data={
 
@@ -1110,7 +1172,7 @@ if(j===11){$('h2').textContent='Terminal Merdeka';$('main').innerHTML='<p>Bus te
 dlg.showModal()}
 function near(){let dist=o=>Math.hypot(x-o.position.x,z-o.position.z);selected=s.car&&dist(car)<dist(bike)?car:bike;return dist(selected)<2.6}
 onkeydown=e=>{
-let k=e.code
+let k=e.code;if(k==='F3'){e.preventDefault();if(!e.repeat)toggleMeter();return}
 if(sprint&&!dlg.open){if(k==='KeyX'&&!e.repeat){stopBamboo('Ujian dihentikan.');return}if(!/^(Key[WASD]|Arrow.*|Shift.*|Space|Escape)$/.test(k))return}
 if(dlg.open&&e.target?.id==='houseTitle'){if(k==='Enter'){e.preventDefault();saveTitle()}return}
 if(k==="Space"&&dlg.open&&dlg.className==="chapter fishing"){e.preventDefault();if(!e.repeat)reelFish();return}
@@ -1163,14 +1225,22 @@ blade.rotation.set(.34-i%3*.25,ang,0,'YXZ')}
 for(let i=0;i<3;i++)round(X+i*.28-.25,H-.44,Z-.26,.48,.55,0x966033,leaf)
 box(X,.032,Z,3,.025,2.1,0x699a42,false,world,leaf)}
 const riceWind={value:0}
-function riceClump(){
+function riceClump(detail=2){
 let xyz=[],rgb=[]
 function tri(a,b,c,col){
 xyz.push(...a,...b,...c);let v=new T.Color(col)
 for(let j=0;j<3;j++)rgb.push(v.r,v.g,v.b)}
-for(let i=0;i<13;i++){
+for(let i=0;i<[5,8,13][detail];i++){
 let a=i*2.4,u=Math.sin(a),v=Math.cos(a),h=.65+.34*Math.sin(i*17)**2,r=.24+.21*(i%3)/2
 let at=(d,y,w)=>[d*u+w*v,y,d*v-w*u]
+if(detail<2){
+let width=detail?.066:.11,top=at(r,h*.83,0)
+tri(at(.02,0,-width),at(.02,0,width),top,i%2?0x96ae34:0x788d2b)
+if(i<(detail?3:2)){
+let head=at(.115,h,0)
+tri(at(0,0,-.026),at(0,0,.026),head,0xafaf34)
+tri(head,at(.33,h-.12,-.058),at(.34,h-.015,.058),0xffc044)}
+continue}
 let l=at(.044,0,-.026),b=at(.044,0,.026)
 for(let j=1;j<=4;j++){
 let t=j/4,w=.038*(1-t*t),d=r*t*t,y=h*(1.57*t-.79*t*t)
@@ -1189,7 +1259,7 @@ tri(end,m,at(d+.018,y-.092,0),0xffdc69)
 let g=new T.BufferGeometry()
 g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));g.computeVertexNormals()
 return g}
-const riceGeo=riceClump(),riceMat=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
+const riceFar=riceClump(0),riceMid=riceClump(1),riceGeo=riceClump(),riceMat=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
 riceMat.onBeforeCompile=shader=>{
 shader.uniforms.breeze=riceWind
 shader.vertexShader='uniform float breeze;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.x+=position.y*position.y*.063*sin(breeze+instanceMatrix[3].x*.95+instanceMatrix[3].z*.68);')}
@@ -1201,7 +1271,7 @@ for(let i=-w/2+.62;i<w/2-.42;i+=.54)for(let j=-d/2+.63;j<d/2-.48;j+=.55){
 pose.position.set(X+i+.15*(rnd()-.5),.063,Z+j+.15*(rnd()-.5))
 pose.rotation.y=rnd()*6.28;pose.scale.set(1,.82+rnd()*.36,1);pose.updateMatrix()
 mesh.setMatrixAt(count,pose.matrix);mesh.setColorAt(count++,new T.Color(rnd()<.45?0xf3f495:0xfff7d9))}
-mesh.count=count;world.add(mesh)}
+mesh.count=count;farmsLOD.push([mesh,X,Z]);world.add(mesh)}
 const homes=[],families=[['Mbah Sastro'],['Bang Jali'],['Kang Asep'],['Kang Dedi'],['Bang Ucup'],['Pak Hendra','Fajar'],['Mpok Ningsih'],['Pak Darman','Ayu'],['Bu Ratna'],['Nabila']]
 function cottage(X,Z){
 let idx=homes.length,names=families[idx],paint=[0x34736b,0xa55333,0x577639,0x4a6994,0xaa633a][idx%5]
@@ -2536,7 +2606,7 @@ let idx=datesID.indexOf(i),[u,v]=[[45,10],[54,7],[68,10],[19,31]][idx]
 let guest=citizenByName.get(warga[i][0])
 let actors=new T.Group()
 for(let [p,side] of [[hero,-1],[guest.p,1]]){
-let clone=p.clone()
+let clone=p.clone();clone.traverse(o=>o.layers.set(0))
 clone.visible=true;clone.position.set(side*.62,.05,0);clone.rotation.set(0,-side*.68,0)
 clone.traverse(o=>{if(o.isSprite)o.visible=false})
 actors.add(clone)}
@@ -3104,7 +3174,7 @@ p.rotation.y=turn(p.rotation.y,face,13,dt)
 let moving=at.moving&&!dlg.open&&!document.hidden
 if(moving)n.phase+=dt*7*n.pace
 let stride=moving?.75:0
-gait(n.bones,n.phase,stride,false,false)
+if(dist<[10,18,32][quality]||!n.lastPose||citySeconds<n.lastPose||citySeconds-n.lastPose>.13){gait(n.bones,n.phase,stride,false,false);n.lastPose=citySeconds}
 p.position.set(at.x,relief(at.x,at.z)+deck(at.x,at.z)+.055+(moving?.046*Math.abs(Math.sin(n.phase)):.009*Math.sin(citySeconds*2+n.phase)),at.z)
 n.label.visible=dist<14&&houseAt(x,z)===houseAt(at.x,at.z)
 n.label.material.opacity=Math.min(1,Math.max(0,(14-dist)/4))
@@ -3263,7 +3333,7 @@ if(!ride&&Math.abs(x)>69&&Math.abs(x)<73.61&&Math.abs(z-49)<1.65)hint='Terobos a
 if(visitTime()&&Math.hypot(x+13,z-30)<3.5&&!ride&&!inCabin(x,z))hint='T · Sambut '+visitor();else if(pal)hint+=(hint?'　':'')+'T · '+pal.name
 if($('#tip').textContent!==hint)$('#tip').textContent=hint
 
-driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);if(wildGroup.userData.day!==s.day){wildDay();wildGroup.userData.day=s.day}waterTick(citySeconds);extraFrame(citySeconds);riceWind.value=citySeconds*1.85;lifeFrame(now);trailFrame(dt);shot(now);fishCamera(now);cam.updateMatrixWorld();clearLabels();renderer.render(world,cam);requestAnimationFrame(loop)}
+driveCamera(now,dt,Math.hypot(x-oldX,z-oldZ));updateTown(now,dt);ambientRoom(dt);tickCity(now,elapsed);updateVillage(elapsed);valleyFrame(now,dt);refreshMap(now);if(wildGroup.userData.day!==s.day){wildDay();wildGroup.userData.day=s.day}waterTick(citySeconds);extraFrame(citySeconds);riceWind.value=citySeconds*1.85;lifeFrame(now);trailFrame(dt);shot(now);fishCamera(now);cam.updateMatrixWorld();clearLabels();prepareDraw(now);renderer.render(world,cam);requestAnimationFrame(loop)}
 dlg.oncancel=e=>{if(menuLock)e.preventDefault();else prologueAt=null}
-finishPerson(hero);villageArt();trailBuild();geography();localDetails();batchTown();naturalLight();villageStart();requestAnimationFrame(loop)
+finishPerson(hero);villageArt();trailBuild();geography();localDetails();batchTown();naturalLight();shadowSetup();villageStart();makeCrowd();requestAnimationFrame(loop)
 </script>
